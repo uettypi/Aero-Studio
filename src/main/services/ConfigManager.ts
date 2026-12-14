@@ -1,3 +1,4 @@
+import { isLinux } from '@main/constant'
 import type { UpgradeChannel } from '@shared/config/constant'
 import { defaultLanguage, ZOOM_SHORTCUTS } from '@shared/config/constant'
 import type { LanguageVarious, Shortcut } from '@types'
@@ -36,6 +37,7 @@ export enum ConfigKeys {
 
 export class ConfigManager {
   private store: Store
+  private trayUnavailable = false
   private subscribers: Map<string, Array<(newValue: any) => void>> = new Map()
 
   constructor() {
@@ -60,7 +62,7 @@ export class ConfigManager {
   }
 
   getLaunchToTray(): boolean {
-    return !!this.get(ConfigKeys.LaunchToTray, false)
+    return this.getTray() && !!this.get(ConfigKeys.LaunchToTray, false)
   }
 
   setLaunchToTray(value: boolean) {
@@ -68,15 +70,21 @@ export class ConfigManager {
   }
 
   getTray(): boolean {
-    return !!this.get(ConfigKeys.Tray, true)
+    return !this.trayUnavailable && !!this.get(ConfigKeys.Tray, true)
+  }
+
+  // A desktop without a tray must not leave the app hidden or overwrite the user's preference.
+  markTrayUnavailable() {
+    this.trayUnavailable = true
   }
 
   setTray(value: boolean) {
+    this.trayUnavailable = false
     this.setAndNotify(ConfigKeys.Tray, value)
   }
 
   getTrayOnClose(): boolean {
-    return !!this.get(ConfigKeys.TrayOnClose, true)
+    return !!this.get(ConfigKeys.TrayOnClose, !isLinux)
   }
 
   setTrayOnClose(value: boolean) {

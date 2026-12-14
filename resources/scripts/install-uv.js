@@ -49,7 +49,11 @@ async function downloadUvBinary(platform, arch, version = DEFAULT_UV_VERSION, is
   }
 
   // Create output directory structure
-  const binDir = path.join(os.homedir(), platform === 'win32' ? '.aerostudio' : '.cherrystudio', 'bin')
+  const binDir = path.join(
+    os.homedir(),
+    platform === 'win32' || platform === 'linux' ? '.aerostudio' : '.cherrystudio',
+    'bin'
+  )
   // Ensure directories exist
   fs.mkdirSync(binDir, { recursive: true })
 

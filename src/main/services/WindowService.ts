@@ -3,7 +3,7 @@ import './ThemeService'
 
 import { is } from '@electron-toolkit/utils'
 import { loggerService } from '@logger'
-import { isDev, isLinux, isMac, isWin } from '@main/constant'
+import { isAero, isDev, isLinux, isMac, isWin } from '@main/constant'
 import { getFilesDir } from '@main/utils/file'
 import { MIN_WINDOW_HEIGHT, MIN_WINDOW_WIDTH } from '@shared/config/constant'
 import { IpcChannel } from '@shared/IpcChannel'
@@ -12,7 +12,7 @@ import windowStateKeeper from 'electron-window-state'
 import { join } from 'path'
 
 import aeroIcon from '../../../build/aero.ico?asset'
-import icon from '../../../build/icon.png?asset'
+import aeroLinuxIcon from '../../../build/aero.png?asset'
 import { titleBarOverlayDark, titleBarOverlayLight } from '../config'
 import { configManager } from './ConfigManager'
 import { contextMenu } from './ContextMenu'
@@ -50,8 +50,8 @@ export class WindowService {
 
     const workArea = screen.getPrimaryDisplay().workAreaSize
     const mainWindowState = windowStateKeeper({
-      defaultWidth: isWin ? Math.max(MIN_WINDOW_WIDTH, Math.min(1240, workArea.width)) : MIN_WINDOW_WIDTH,
-      defaultHeight: isWin ? Math.max(MIN_WINDOW_HEIGHT, Math.min(800, workArea.height)) : MIN_WINDOW_HEIGHT,
+      defaultWidth: isAero ? Math.max(MIN_WINDOW_WIDTH, Math.min(1240, workArea.width)) : MIN_WINDOW_WIDTH,
+      defaultHeight: isAero ? Math.max(MIN_WINDOW_HEIGHT, Math.min(800, workArea.height)) : MIN_WINDOW_HEIGHT,
       fullScreen: false,
       maximize: false
     })
@@ -81,8 +81,7 @@ export class WindowService {
           }),
       backgroundColor: isMac ? undefined : nativeTheme.shouldUseDarkColors ? '#181818' : '#FFFFFF',
       darkTheme: nativeTheme.shouldUseDarkColors,
-      ...(isWin ? { title: app.getName(), icon: aeroIcon } : {}),
-      ...(isLinux ? { icon } : {}),
+      ...(isAero ? { title: app.getName(), icon: isLinux ? aeroLinuxIcon : aeroIcon } : {}),
       webPreferences: {
         preload: join(__dirname, '../preload/index.js'),
         sandbox: false,
@@ -501,6 +500,7 @@ export class WindowService {
       alwaysOnTop: true,
       useContentSize: true,
       ...(isMac ? { type: 'panel' } : {}),
+      ...(isLinux ? { title: app.getName(), icon: aeroLinuxIcon } : {}),
       skipTaskbar: true,
       resizable: true,
       minimizable: false,

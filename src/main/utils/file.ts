@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 
 import { loggerService } from '@logger'
-import { isWin } from '@main/constant'
+import { isAero } from '@main/constant'
 import { audioExts, documentExts, HOME_CHERRY_DIR, imageExts, MB, textExts, videoExts } from '@shared/config/constant'
 import type { FileMetadata, NotesTreeNode } from '@types'
 import { FileTypes } from '@types'
@@ -144,7 +144,7 @@ export function getAllFiles(dirPath: string, arrayOfFiles: FileMetadata[] = []):
 }
 
 export function getTempDir() {
-  return path.join(app.getPath('temp'), isWin ? 'AeroStudio' : 'CherryStudio')
+  return path.join(app.getPath('temp'), isAero ? 'AeroStudio' : 'CherryStudio')
 }
 
 export function getFilesDir() {
@@ -162,7 +162,7 @@ export function getNotesDir() {
 
 // Keep per-profile data apart from the installation-wide helper binaries.
 export function getProfileDir() {
-  return isWin ? app.getPath('userData') : path.join(os.homedir(), HOME_CHERRY_DIR)
+  return isAero ? app.getPath('userData') : path.join(os.homedir(), HOME_CHERRY_DIR)
 }
 
 export function getConfigDir() {

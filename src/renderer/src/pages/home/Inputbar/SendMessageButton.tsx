@@ -1,4 +1,4 @@
-import { isWin } from '@renderer/config/constant'
+import { isAero } from '@renderer/config/constant'
 import type { FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -9,7 +9,7 @@ interface Props {
 
 const SendMessageButton: FC<Props> = ({ disabled, sendMessage }) => {
   const { t } = useTranslation()
-  if (isWin) {
+  if (isAero) {
     return (
       <button
         className="aero-button aero-send"

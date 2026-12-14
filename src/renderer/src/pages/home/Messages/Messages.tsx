@@ -2,7 +2,7 @@ import { loggerService } from '@logger'
 import Welcome from '@renderer/aero/Welcome'
 import ContextMenu from '@renderer/components/ContextMenu'
 import { LoadingIcon } from '@renderer/components/Icons'
-import { isWin, LOAD_MORE_COUNT } from '@renderer/config/constant'
+import { isAero, LOAD_MORE_COUNT } from '@renderer/config/constant'
 import { useAssistant } from '@renderer/hooks/useAssistant'
 import { useChatContext } from '@renderer/hooks/useChatContext'
 import { useMessageOperations, useTopicMessages } from '@renderer/hooks/useMessageOperations'
@@ -310,7 +310,7 @@ const Messages: React.FC<MessagesProps> = ({
   }, [displayMessages])
 
   const welcome =
-    isWin && onDraft && !messages.length && !isMultiSelectMode && !(showPrompt && (assistant.prompt || topic.prompt))
+    isAero && onDraft && !messages.length && !isMultiSelectMode && !(showPrompt && (assistant.prompt || topic.prompt))
 
   return (
     <MessagesContainer

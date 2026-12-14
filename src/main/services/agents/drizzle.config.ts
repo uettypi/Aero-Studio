@@ -9,8 +9,9 @@ import { defineConfig } from 'drizzle-kit'
 import { app } from 'electron'
 
 function getDbPath() {
-  if (process.env.NODE_ENV === 'development' && (process.platform !== 'win32' || !app)) {
-    const dir = process.platform === 'win32' ? '.aerostudio' : '.cherrystudio'
+  const isAero = process.platform === 'win32' || process.platform === 'linux'
+  if (process.env.NODE_ENV === 'development' && (!isAero || !app)) {
+    const dir = isAero ? '.aerostudio' : '.cherrystudio'
     return path.join(os.homedir(), dir, 'data', 'agents.db')
   }
   return path.join(app.getPath('userData'), 'agents.db')

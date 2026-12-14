@@ -1,6 +1,6 @@
 import { iconUrl } from '@renderer/aero/artwork'
 import EmojiAvatar from '@renderer/components/Avatar/EmojiAvatar'
-import { isMac, isWin } from '@renderer/config/constant'
+import { isAero, isMac } from '@renderer/config/constant'
 import { UserAvatar } from '@renderer/config/env'
 import { useTheme } from '@renderer/context/ThemeProvider'
 import useAvatar from '@renderer/hooks/useAvatar'
@@ -110,7 +110,7 @@ const Sidebar: FC = () => {
             theme={theme}
             className="rail-icon rail-theme"
             onClick={toggleTheme}
-            as={isWin ? 'button' : 'div'}
+            as={isAero ? 'button' : 'div'}
             aria-label={t('settings.theme.title')}>
             {settedTheme === ThemeMode.dark ? (
               <Moon size={20} className="icon" />
@@ -123,7 +123,7 @@ const Sidebar: FC = () => {
         </Tooltip>
         <Tooltip title={t('settings.title')} mouseEnterDelay={0.8} placement="right">
           <StyledLink
-            as={isWin ? 'button' : 'div'}
+            as={isAero ? 'button' : 'div'}
             aria-label={t('settings.title')}
             onClick={async () => {
               hideMinappPopup()
@@ -132,7 +132,7 @@ const Sidebar: FC = () => {
             <Icon
               theme={theme}
               className={pathname.startsWith('/settings') && !minappShow ? 'rail-icon active' : 'rail-icon'}>
-              {isWin ? <img src={iconUrl('settings')} alt="" /> : <Settings size={20} className="icon" />}
+              {isAero ? <img src={iconUrl('settings')} alt="" /> : <Settings size={20} className="icon" />}
             </Icon>
           </StyledLink>
         </Tooltip>
@@ -183,7 +183,7 @@ const MainMenus: FC = () => {
     return (
       <Tooltip key={icon} title={getSidebarIconLabel(icon)} mouseEnterDelay={0.8} placement="right">
         <StyledLink
-          as={isWin ? 'button' : 'div'}
+          as={isAero ? 'button' : 'div'}
           aria-label={getSidebarIconLabel(icon)}
           aria-current={isActive ? 'page' : undefined}
           onClick={async () => {
@@ -192,7 +192,7 @@ const MainMenus: FC = () => {
             navigate(path)
           }}>
           <Icon theme={theme} className={'rail-icon' + isActive}>
-            {isWin ? <img src={iconUrl(railIcons[icon])} alt="" draggable={false} /> : iconMap[icon]}
+            {isAero ? <img src={iconUrl(railIcons[icon])} alt="" draggable={false} /> : iconMap[icon]}
           </Icon>
         </StyledLink>
       </Tooltip>

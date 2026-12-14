@@ -8,7 +8,7 @@ import Caption from './aero/Caption'
 import Sidebar from './components/app/Sidebar'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import TabsContainer from './components/Tab/TabContainer'
-import { isWin } from './config/constant'
+import { isAero } from './config/constant'
 import NavigationHandler from './handler/NavigationHandler'
 import { useNavbarPosition } from './hooks/useSettings'
 import CodeToolsPage from './pages/code/CodeToolsPage'
@@ -51,7 +51,7 @@ const Router: FC = () => {
   if (navbarPosition === 'left') {
     return (
       <HashRouter>
-        {isWin && <Caption />}
+        {isAero && <Caption />}
         <Sidebar />
         {routes}
         <NavigationHandler />
@@ -61,7 +61,7 @@ const Router: FC = () => {
 
   return (
     <HashRouter>
-      {isWin && <Caption />}
+      {isAero && <Caption />}
       <NavigationHandler />
       <TabsContainer>{routes}</TabsContainer>
     </HashRouter>

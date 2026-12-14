@@ -483,4 +483,6 @@ export const MACOS_TERMINALS_WITH_COMMANDS: TerminalConfigWithCommand[] = [
 
 // resources/scripts should be maintained manually
 export const HOME_CHERRY_DIR =
-  typeof process !== 'undefined' && process.platform === 'win32' ? '.aerostudio' : '.cherrystudio'
+  typeof process !== 'undefined' && (process.platform === 'win32' || process.platform === 'linux')
+    ? '.aerostudio'
+    : '.cherrystudio'

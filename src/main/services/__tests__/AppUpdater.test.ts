@@ -29,7 +29,7 @@ vi.mock('../WindowService', () => ({
 }))
 
 vi.mock('@main/constant', () => ({
-  isWin: false
+  isAero: false
 }))
 
 vi.mock('@main/utils/ipService', () => ({

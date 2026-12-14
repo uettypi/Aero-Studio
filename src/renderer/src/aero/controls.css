@@ -13,7 +13,9 @@ body.aero {
   --aero-accent: #006ebc;
   --aero-bevel: inset 0 0 0 1px var(--aero-rim), 0 1px 3px #11406333;
   --aero-shadow: 0 5px 18px #053a5e40, 0 1px 3px #154b6e38;
-  --aero-font: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --aero-font:
+    var(--user-font-family, ''), 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', Ubuntu, 'Noto Sans',
+    'Noto Sans CJK SC', 'WenQuanYi Micro Hei', sans-serif;
 
   &[theme-mode='dark'] {
     --aero-ink: #f1fbff;

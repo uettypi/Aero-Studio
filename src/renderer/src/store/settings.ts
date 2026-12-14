@@ -1,6 +1,6 @@
 import type { PayloadAction } from '@reduxjs/toolkit'
 import { createSlice } from '@reduxjs/toolkit'
-import { isMac, isWin } from '@renderer/config/constant'
+import { isAero, isLinux, isMac } from '@renderer/config/constant'
 import { TRANSLATE_PROMPT } from '@renderer/config/prompts'
 import { DEFAULT_SIDEBAR_ICONS } from '@renderer/config/sidebar'
 import type {
@@ -241,11 +241,11 @@ export const initialState: SettingsState = {
   showInputEstimatedTokens: false,
   launchOnBoot: false,
   launchToTray: false,
-  trayOnClose: true,
+  trayOnClose: !isLinux,
   tray: true,
-  theme: isWin ? ThemeMode.light : ThemeMode.system,
+  theme: isAero ? ThemeMode.light : ThemeMode.system,
   userTheme: {
-    colorPrimary: isWin ? '#007bbd' : '#00b96b',
+    colorPrimary: isAero ? '#007bbd' : '#00b96b',
     userFontFamily: '',
     userCodeFontFamily: ''
   },
@@ -258,7 +258,7 @@ export const initialState: SettingsState = {
   pasteLongTextAsFile: false,
   pasteLongTextThreshold: 1500,
   clickAssistantToShowTopic: true,
-  autoCheckUpdate: !isWin,
+  autoCheckUpdate: !isAero,
   testPlan: false,
   testChannel: UpgradeChannel.LATEST,
   renderInputMessageAsMarkdown: false,
@@ -291,7 +291,7 @@ export const initialState: SettingsState = {
   codeFancyBlock: true,
   mathEngine: 'KaTeX',
   mathEnableSingleDollar: true,
-  messageStyle: isWin ? 'bubble' : 'plain',
+  messageStyle: isAero ? 'bubble' : 'plain',
   foldDisplayMode: 'expanded',
   gridColumns: 2,
   gridPopoverTrigger: 'click',
@@ -406,7 +406,7 @@ export const initialState: SettingsState = {
   // Developer mode
   enableDeveloperMode: false,
   // UI
-  navbarPosition: isWin ? 'left' : 'top',
+  navbarPosition: isAero ? 'left' : 'top',
   // API Server
   apiServer: {
     enabled: false,

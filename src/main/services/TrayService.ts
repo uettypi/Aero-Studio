@@ -1,15 +1,17 @@
+import { loggerService } from '@logger'
 import { isLinux, isMac, isWin } from '@main/constant'
 import { locales } from '@main/utils/locales'
 import type { MenuItemConstructorOptions } from 'electron'
 import { app, Menu, nativeImage, nativeTheme, Tray } from 'electron'
 
 import aeroIcon from '../../../build/aero-tray.png?asset'
-import icon from '../../../build/tray_icon.png?asset'
 import iconDark from '../../../build/tray_icon_dark.png?asset'
 import iconLight from '../../../build/tray_icon_light.png?asset'
 import { ConfigKeys, configManager } from './ConfigManager'
 import selectionService from './SelectionService'
 import { windowService } from './WindowService'
+
+const logger = loggerService.withContext('TrayService')
 
 export class TrayService {
   private static instance: TrayService
@@ -29,8 +31,9 @@ export class TrayService {
   private createTray() {
     this.destroyTray()
 
-    const iconPath = isWin ? aeroIcon : isMac ? (nativeTheme.shouldUseDarkColors ? iconLight : iconDark) : icon
+    const iconPath = isMac ? (nativeTheme.shouldUseDarkColors ? iconLight : iconDark) : aeroIcon
     const tray = new Tray(iconPath)
+    this.tray = tray
 
     if (isWin) {
       tray.setImage(iconPath)
@@ -45,15 +48,9 @@ export class TrayService {
       tray.setImage(resizedImage)
     }
 
-    this.tray = tray
-
     this.updateContextMenu()
 
-    if (isLinux) {
-      this.tray.setContextMenu(this.contextMenu)
-    }
-
-    this.tray.setToolTip(isWin ? app.getName() : 'Cherry Studio')
+    this.tray.setToolTip(isMac ? 'Cherry Studio' : app.getName())
 
     this.tray.on('right-click', () => {
       if (this.contextMenu) {
@@ -103,12 +100,20 @@ export class TrayService {
     ].filter(Boolean) as MenuItemConstructorOptions[]
 
     this.contextMenu = Menu.buildFromTemplate(template)
+    if (isLinux) this.tray?.setContextMenu(this.contextMenu)
   }
 
   private updateTray() {
     const showTray = configManager.getTray()
     if (showTray) {
-      this.createTray()
+      try {
+        this.createTray()
+      } catch (error) {
+        if (!isLinux) throw error
+        configManager.markTrayUnavailable()
+        this.destroyTray()
+        logger.warn('System tray unavailable, keeping the window accessible', error as Error)
+      }
     } else {
       this.destroyTray()
     }

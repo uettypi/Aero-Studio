@@ -1,9 +1,8 @@
 import { GithubOutlined } from '@ant-design/icons'
-import aeroCherry from '@renderer/aero/icons/cherry.svg'
 import IndicatorLight from '@renderer/components/IndicatorLight'
 import { HStack } from '@renderer/components/Layout'
 import UpdateDialogPopup from '@renderer/components/Popups/UpdateDialogPopup'
-import { isWin } from '@renderer/config/constant'
+import { isAero, isLinux } from '@renderer/config/constant'
 import { APP_NAME, AppLogo } from '@renderer/config/env'
 import { useTheme } from '@renderer/context/ThemeProvider'
 import { useMinappPopup } from '@renderer/hooks/useMinappPopup'
@@ -23,10 +22,12 @@ import type { FC } from 'react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Markdown from 'react-markdown'
-import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 
 import { SettingContainer, SettingDivider, SettingGroup, SettingRow, SettingTitle } from '.'
+
+const repository = isAero ? 'https://github.com/uettypi/Aero-Studio' : 'https://github.com/CherryHQ/cherry-studio'
+const aeroPlatform = isLinux ? 'Linux' : 'Windows'
 
 const AboutSettings: FC = () => {
   const [version, setVersion] = useState('')
@@ -38,7 +39,7 @@ const AboutSettings: FC = () => {
   const { update } = useRuntime()
   const { openSmartMinapp } = useMinappPopup()
   const isChinese = i18n.language.startsWith('zh')
-  const showUpdater = !isWin && !isPortable
+  const showUpdater = !isAero && !isPortable
 
   const onCheckUpdate = debounce(
     async () => {
@@ -168,7 +169,7 @@ const AboutSettings: FC = () => {
       setVersion(appInfo.version)
       setIsPortable(appInfo.isPortable)
     })
-    if (!isWin) setAutoCheckUpdate(autoCheckUpdate)
+    if (!isAero) setAutoCheckUpdate(autoCheckUpdate)
   }, [autoCheckUpdate, setAutoCheckUpdate])
 
   const onOpenDocs = () => {
@@ -191,18 +192,18 @@ const AboutSettings: FC = () => {
     <SettingContainer theme={theme}>
       <SettingGroup theme={theme}>
         <SettingTitle>
-          {isWin ? t('settings.about.label') : t('settings.about.title')}
+          {isAero ? t('settings.about.label') : t('settings.about.title')}
           <HStack alignItems="center">
-            <Link to="https://github.com/CherryHQ/cherry-studio">
+            <a href={repository} target="_blank" rel="noreferrer" aria-label={`${APP_NAME} · GitHub`}>
               <GithubOutlined style={{ marginRight: 4, color: 'var(--color-text)', fontSize: 20 }} />
-            </Link>
+            </a>
           </HStack>
         </SettingTitle>
         <SettingDivider />
         <AboutHeader className="aero-about">
           <Row align="middle">
-            <AvatarWrapper onClick={() => onOpenWebsite('https://github.com/CherryHQ/cherry-studio')}>
-              {!isWin && update.downloadProgress > 0 && (
+            <AvatarWrapper onClick={() => onOpenWebsite(repository)}>
+              {!isAero && update.downloadProgress > 0 && (
                 <ProgressCircle
                   type="circle"
                   size={84}
@@ -212,18 +213,18 @@ const AboutSettings: FC = () => {
                   strokeColor="#67ad5b"
                 />
               )}
-              <Avatar src={isWin ? aeroCherry : AppLogo} size={80} style={{ minHeight: 80 }} />
+              <Avatar src={AppLogo} size={80} style={{ minHeight: 80 }} />
             </AvatarWrapper>
             <VersionWrapper>
-              <Title>{isWin ? 'Aero Studio' : APP_NAME}</Title>
+              <Title>{APP_NAME}</Title>
               <Description>
-                {isWin
+                {isAero
                   ? isChinese
-                    ? '基于 Cherry Studio 1.7.0 的非官方 Windows 版本'
-                    : 'Unofficial Windows edition based on Cherry Studio 1.7.0'
+                    ? `基于 Cherry Studio 1.7.0 的非官方 ${aeroPlatform} 版本`
+                    : `Unofficial ${aeroPlatform} edition based on Cherry Studio 1.7.0`
                   : t('settings.about.description')}
               </Description>
-              {isWin ? (
+              {isAero ? (
                 <div className="aero-version">
                   <Tag color="blue">v{version} · x64</Tag>
                   {isChinese ? '界面修改于 2026-12-14' : 'Interface modified on 2026-12-14'}
@@ -251,7 +252,7 @@ const AboutSettings: FC = () => {
             </CheckUpdateButton>
           )}
         </AboutHeader>
-        {isWin && (
+        {isAero && (
           <div className="aero-about-credits">
             <a href="https://github.com/CherryHQ/cherry-studio/tree/v1.7.0" target="_blank" rel="noreferrer">
               Cherry Studio · CherryHQ
@@ -297,7 +298,7 @@ const AboutSettings: FC = () => {
           </>
         )}
       </SettingGroup>
-      {!isWin && update.info && update.available && (
+      {!isAero && update.info && update.available && (
         <SettingGroup theme={theme}>
           <SettingRow>
             <SettingRowTitle>
@@ -315,7 +316,7 @@ const AboutSettings: FC = () => {
         </SettingGroup>
       )}
       <SettingGroup theme={theme}>
-        {isWin && (
+        {isAero && (
           <SettingTitle>{isChinese ? 'Cherry Studio 官方资源' : 'Official Cherry Studio resources'}</SettingTitle>
         )}
         <SettingRow>
@@ -367,14 +368,14 @@ const AboutSettings: FC = () => {
           </SettingRowTitle>
           <Button onClick={mailto}>{t('settings.about.contact.button')}</Button>
         </SettingRow>
-        {!isWin && (
+        {!isAero && (
           <>
             <SettingDivider />
             {debugRow}
           </>
         )}
       </SettingGroup>
-      {isWin && <SettingGroup theme={theme}>{debugRow}</SettingGroup>}
+      {isAero && <SettingGroup theme={theme}>{debugRow}</SettingGroup>}
     </SettingContainer>
   )
 }

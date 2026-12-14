@@ -1,4 +1,4 @@
-/* Windows workspace views. Let each route shrink inside both tab and sidebar layouts. */
+/* Let each route shrink inside both tab and sidebar layouts. */
 html.aero {
   [data-aero-page] {
     min-width: 0;

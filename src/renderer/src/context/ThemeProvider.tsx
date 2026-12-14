@@ -33,9 +33,11 @@ const tailwindThemeChange = (theme: ThemeMode) => {
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   // 用户设置的主题
   const { theme: settedTheme, setTheme: setSettedTheme, language } = useSettings()
-  const [actualTheme, setActualTheme] = useState<ThemeMode>(
+  const [nativeTheme, setNativeTheme] = useState<ThemeMode>(() =>
     window.matchMedia('(prefers-color-scheme: dark)').matches ? ThemeMode.dark : ThemeMode.light
   )
+  // On startup Electron may already have the saved theme and emit no change event.
+  const actualTheme = settedTheme === ThemeMode.dark || settedTheme === ThemeMode.light ? settedTheme : nativeTheme
   const { initUserTheme } = useUserTheme()
   const { navbarPosition } = useNavbarPosition()
 
@@ -71,9 +73,8 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     initUserTheme()
 
     // listen for theme updates from main process
-    return window.electron.ipcRenderer.on(IpcChannel.ThemeUpdated, (_, actualTheme: ThemeMode) => {
-      document.body.setAttribute('theme-mode', actualTheme)
-      setActualTheme(actualTheme)
+    return window.electron.ipcRenderer.on(IpcChannel.ThemeUpdated, (_, theme: ThemeMode) => {
+      setNativeTheme(theme)
     })
   }, [actualTheme, initUserTheme, language, navbarPosition, setSettedTheme, settedTheme])
 

@@ -1,9 +1,9 @@
-import { isDev, isWin } from '@main/constant'
+import { isAero, isDev, isWin } from '@main/constant'
 import { app } from 'electron'
 
 import { getDataPath } from './utils'
 
-if (isDev && !isWin) {
+if (isDev && !isAero) {
   app.setPath('userData', app.getPath('userData') + 'Dev')
 }
 

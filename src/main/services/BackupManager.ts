@@ -1,5 +1,5 @@
 import { loggerService } from '@logger'
-import { isWin } from '@main/constant'
+import { isAero } from '@main/constant'
 import { IpcChannel } from '@shared/IpcChannel'
 import type { WebDavConfig } from '@types'
 import type { S3Config } from '@types'
@@ -19,7 +19,7 @@ import { windowService } from './WindowService'
 const logger = loggerService.withContext('BackupManager')
 
 class BackupManager {
-  private backupDir = path.join(app.getPath('temp'), isWin ? 'aero-studio' : 'cherry-studio', 'backup')
+  private backupDir = path.join(app.getPath('temp'), isAero ? 'aero-studio' : 'cherry-studio', 'backup')
   private tempDir = path.join(this.backupDir, 'temp')
 
   // 缓存实例，避免重复创建

@@ -1,10 +1,12 @@
-# Aero Studio · Windows x64
+# Aero Studio · Windows / Linux x64
 
 > **非官方修改版** · 基于 [Cherry Studio v1.7.0](https://github.com/CherryHQ/cherry-studio/tree/v1.7.0)，修改于 2026-12-13 至 2026-12-14，按 [GNU AGPL v3](./LICENSE) 发布。
 >
-> 本分支采用 Frutiger Aero 界面、独立用户目录和独立 Windows 构建配置。请参阅 [使用、构建与修改说明](./AERO.md)。下方保留上游项目介绍，原版下载链接指向 Cherry Studio。
+> 本分支采用 Frutiger Aero 界面和独立用户目录。Windows 提供解压版，Linux 提供 Ubuntu 安装包和压缩包。请参阅 [使用、构建与修改说明](./AERO.md)。下方保留上游项目介绍，原版下载链接指向 Cherry Studio。
 
 ![Aero Studio Windows 版主界面](docs/aero/preview.png)
+
+[查看 Linux 版在 Ubuntu 24.04 上的运行截图](docs/aero/linux.png)
 
 ---
 

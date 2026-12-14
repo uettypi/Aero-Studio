@@ -3,7 +3,7 @@ import { loggerService } from '@logger'
 import { iconUrl, tabIcons } from '@renderer/aero/artwork'
 import { Sortable, useDndReorder } from '@renderer/components/dnd'
 import HorizontalScrollContainer from '@renderer/components/HorizontalScrollContainer'
-import { isMac, isWin } from '@renderer/config/constant'
+import { isAero, isMac } from '@renderer/config/constant'
 import { DEFAULT_MIN_APPS } from '@renderer/config/minapps'
 import { useTheme } from '@renderer/context/ThemeProvider'
 import { useFullscreen } from '@renderer/hooks/useFullscreen'
@@ -43,7 +43,6 @@ import styled from 'styled-components'
 
 import MinAppIcon from '../Icons/MinAppIcon'
 import MinAppTabsPool from '../MinApp/MinAppTabsPool'
-import WindowControls from '../WindowControls'
 
 interface TabsContainerProps {
   children: React.ReactNode
@@ -85,7 +84,7 @@ const getTabIcon = (
     return <LayoutGrid size={14} />
   }
 
-  if (isWin && tabIcons[tabId]) {
+  if (isAero && tabIcons[tabId]) {
     return <img alt="" draggable={false} width={17} height={17} src={iconUrl(tabIcons[tabId])} />
   }
 
@@ -296,7 +295,6 @@ const TabsContainer: React.FC<TabsContainerProps> = ({ children }) => {
             <Settings size={16} />
           </SettingsButton>
         </RightButtonsContainer>
-        {!isWin && <WindowControls />}
       </TabsBar>
       <TabContent>
         {/* MiniApp WebView 池（Tab 模式保活） */}

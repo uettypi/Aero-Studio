@@ -1,9 +1,9 @@
 import '@renderer/aero/windows.css'
 
-import { isWin } from '@renderer/config/constant'
+import { isAero } from '@renderer/config/constant'
 
 export function applyWindowTheme(kind: 'quick' | 'selection' | 'action' | 'trace') {
-  if (!isWin) return
+  if (!isAero) return
 
   document.body.classList.add('aero', `aero-${kind}`)
   if (document.title.includes('Cherry Studio')) {

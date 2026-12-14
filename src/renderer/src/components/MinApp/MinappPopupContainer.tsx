@@ -11,8 +11,7 @@ import {
   ReloadOutlined
 } from '@ant-design/icons'
 import { loggerService } from '@logger'
-import WindowControls from '@renderer/components/WindowControls'
-import { isDev, isLinux, isMac, isWin } from '@renderer/config/constant'
+import { isAero, isDev, isMac } from '@renderer/config/constant'
 import { DEFAULT_MIN_APPS } from '@renderer/config/minapps'
 import { useBridge } from '@renderer/hooks/useBridge'
 import { useMinappPopup } from '@renderer/hooks/useMinappPopup'
@@ -426,10 +425,7 @@ const MinappPopupContainer: React.FC = () => {
           </Tooltip>
         )}
         <Spacer />
-        <ButtonsGroup
-          className={isWin || isLinux ? 'windows' : ''}
-          style={{ marginRight: isLinux ? '140px' : 0 }}
-          isTopNavbar={isTopNavbar}>
+        <ButtonsGroup className={isAero ? 'aero-buttons' : ''}>
           <Tooltip title={t('minapp.popup.goBack')} mouseEnterDelay={0.8} placement="bottom">
             <TitleButton onClick={() => handleGoBack(appInfo.id)}>
               <ArrowLeftOutlined />
@@ -495,11 +491,6 @@ const MinappPopupContainer: React.FC = () => {
             </TitleButton>
           </Tooltip>
         </ButtonsGroup>
-        {isLinux && (
-          <div style={{ position: 'absolute', right: 0, top: 0, height: '100%' }}>
-            <WindowControls />
-          </div>
-        )}
       </TitleContainer>
     )
   }
@@ -604,13 +595,13 @@ const TitleTextTooltip = styled.span`
   }
 `
 
-const ButtonsGroup = styled.div<{ isTopNavbar: boolean }>`
+const ButtonsGroup = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 5px;
   -webkit-app-region: no-drag;
-  &.windows {
+  &.aero-buttons {
     background-color: var(--color-background-mute);
     border-radius: 50px;
     padding: 0 3px;

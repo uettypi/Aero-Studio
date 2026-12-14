@@ -31,6 +31,7 @@
     "debug": "electron-vite -- --inspect --sourcemap --remote-debugging-port=9222",
     "build": "npm run typecheck && electron-vite build",
     "build:aero": "npm run build && electron-builder --config electron-builder.aero.cjs --win --x64 --dir --publish never",
+    "build:aero:linux": "npm run build && electron-builder --config electron-builder.aero.cjs --linux --x64 --publish never",
     "build:check": "yarn lint && yarn test",
     "build:unpack": "dotenv npm run build && electron-builder --dir",
     "build:win": "dotenv npm run build && electron-builder --win --x64 --arm64",

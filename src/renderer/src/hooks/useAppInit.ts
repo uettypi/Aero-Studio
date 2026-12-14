@@ -1,5 +1,5 @@
 import { loggerService } from '@logger'
-import { isMac, isWin } from '@renderer/config/constant'
+import { isAero, isMac } from '@renderer/config/constant'
 import { isLocalAi } from '@renderer/config/env'
 import { useTheme } from '@renderer/context/ThemeProvider'
 import db from '@renderer/databases'
@@ -83,7 +83,7 @@ export function useAppInit() {
   }, [avatar, dispatch])
 
   useEffect(() => {
-    if (isWin) return
+    if (isAero) return
 
     const checkForUpdates = async () => {
       const { isPackaged } = await window.api.getAppInfo()

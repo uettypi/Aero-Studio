@@ -10,9 +10,9 @@ import './aero/settings.css'
 import { createRoot } from 'react-dom/client'
 
 import App from './App'
-import { isWin } from './config/constant'
+import { isAero } from './config/constant'
 
-if (isWin) {
+if (isAero) {
   document.documentElement.classList.add('aero')
   document.body.classList.add('aero')
   document.title = 'Aero Studio'

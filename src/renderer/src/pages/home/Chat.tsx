@@ -5,7 +5,7 @@ import { HStack } from '@renderer/components/Layout'
 import MultiSelectActionPopup from '@renderer/components/Popups/MultiSelectionPopup'
 import PromptPopup from '@renderer/components/Popups/PromptPopup'
 import { QuickPanelProvider } from '@renderer/components/QuickPanel'
-import { isWin } from '@renderer/config/constant'
+import { isAero } from '@renderer/config/constant'
 import { useCreateDefaultSession } from '@renderer/hooks/agents/useCreateDefaultSession'
 import { useAssistant } from '@renderer/hooks/useAssistant'
 import { useChatContext } from '@renderer/hooks/useChatContext'
@@ -196,7 +196,7 @@ const Chat: FC<Props> = (props) => {
             justify="space-between"
             style={{ maxWidth: chatMaxWidth, height: mainHeight }}>
             <QuickPanelProvider>
-              {(!isWin || isTopNavbar) && (
+              {(!isAero || isTopNavbar) && (
                 <ChatNavbar
                   activeAssistant={props.assistant}
                   activeTopic={props.activeTopic}
@@ -209,7 +209,7 @@ const Chat: FC<Props> = (props) => {
                 className="flex flex-1 flex-col justify-between"
                 style={{
                   minHeight: 0,
-                  height: isWin && !isTopNavbar ? mainHeight : `calc(${mainHeight} - var(--navbar-height))`
+                  height: isAero && !isTopNavbar ? mainHeight : `calc(${mainHeight} - var(--navbar-height))`
                 }}>
                 {activeTopicOrSession === 'topic' && (
                   <>
@@ -266,7 +266,7 @@ const Chat: FC<Props> = (props) => {
               style={{
                 position: 'absolute',
                 right: 0,
-                top: isWin || isTopNavbar ? 0 : 'calc(var(--navbar-height) + 1px)',
+                top: isAero || isTopNavbar ? 0 : 'calc(var(--navbar-height) + 1px)',
                 width: 'var(--assistants-width)',
                 height: '100%',
                 zIndex: 10

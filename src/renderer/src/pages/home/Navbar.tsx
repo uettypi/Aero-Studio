@@ -1,7 +1,7 @@
 import { Navbar, NavbarCenter, NavbarLeft, NavbarRight } from '@renderer/components/app/Navbar'
 import { HStack } from '@renderer/components/Layout'
 import SearchPopup from '@renderer/components/Popups/SearchPopup'
-import { isLinux, isWin } from '@renderer/config/constant'
+import { isAero } from '@renderer/config/constant'
 import { modelGenerating } from '@renderer/hooks/useRuntime'
 import { useSettings } from '@renderer/hooks/useSettings'
 import { useShortcut } from '@renderer/hooks/useShortcuts'
@@ -86,7 +86,7 @@ const HeaderNavbar: FC<Props> = ({
                   <PanelLeftClose size={18} />
                 </NavbarIcon>
               </Tooltip>
-              {isWin && activeTopicOrSession === 'topic' && (
+              {isAero && activeTopicOrSession === 'topic' && (
                 <button
                   type="button"
                   className="aero-button new-topic"
@@ -128,14 +128,14 @@ const HeaderNavbar: FC<Props> = ({
         </NavbarLeft>
       )}
       <NavbarCenter className="aero-model-bar">
-        {isWin && <ChatNavbarContent assistant={activeAssistant} />}
+        {isAero && <ChatNavbarContent assistant={activeAssistant} />}
       </NavbarCenter>
       <NavbarRight
         style={{
           justifyContent: 'flex-end',
           flex: activeTopicOrSession === 'topic' ? 1 : 'none',
           position: 'relative',
-          paddingRight: isLinux ? '144px' : '15px',
+          paddingRight: '15px',
           minWidth: activeTopicOrSession === 'topic' ? '' : 'auto'
         }}
         className="home-navbar-right">
@@ -150,7 +150,7 @@ const HeaderNavbar: FC<Props> = ({
               <i className="iconfont icon-icon-adaptive-width"></i>
             </NarrowIcon>
           </Tooltip>
-          {!isWin && <UpdateAppButton />}
+          {!isAero && <UpdateAppButton />}
           {topicPosition === 'right' && !showTopics && (
             <Tooltip title={t('navbar.show_sidebar')} mouseEnterDelay={2}>
               <NavbarIcon onClick={toggleShowTopics}>

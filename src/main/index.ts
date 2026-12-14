@@ -10,7 +10,7 @@ import { electronApp, optimizer } from '@electron-toolkit/utils'
 import { replaceDevtoolsFont } from '@main/utils/windowUtil'
 import { app, crashReporter } from 'electron'
 import installExtension, { REACT_DEVELOPER_TOOLS, REDUX_DEVTOOLS } from 'electron-devtools-installer'
-import { isDev, isLinux, isWin } from './constant'
+import { isAero, isDev, isLinux, isWin } from './constant'
 
 import process from 'node:process'
 
@@ -22,12 +22,7 @@ import { configManager } from './services/ConfigManager'
 import mcpService from './services/MCPService'
 import { nodeTraceService } from './services/NodeTraceService'
 import powerMonitorService from './services/PowerMonitorService'
-import {
-  CHERRY_STUDIO_PROTOCOL,
-  handleProtocolUrl,
-  registerProtocolClient,
-  setupAppImageDeepLink
-} from './services/ProtocolClient'
+import { CHERRY_STUDIO_PROTOCOL, handleProtocolUrl, registerProtocolClient } from './services/ProtocolClient'
 import selectionService, { initSelectionService } from './services/SelectionService'
 import { registerShortcuts } from './services/ShortcutService'
 import { TrayService } from './services/TrayService'
@@ -41,7 +36,7 @@ const logger = loggerService.withContext('MainEntry')
 // enable local crash reports
 crashReporter.start({
   companyName: 'CherryHQ',
-  productName: isWin ? app.getName() : 'CherryStudio',
+  productName: isAero ? app.getName() : 'CherryStudio',
   submitURL: '',
   uploadToServer: false
 })
@@ -64,22 +59,19 @@ if (isWin) {
   app.commandLine.appendSwitch('wm-window-animations-disabled')
 }
 
-/**
- * Enable GlobalShortcutsPortal for Linux Wayland Protocol
- * see: https://www.electronjs.org/docs/latest/api/global-shortcut
- */
-if (isLinux && process.env.XDG_SESSION_TYPE === 'wayland') {
-  app.commandLine.appendSwitch('enable-features', 'GlobalShortcutsPortal')
-}
-
 // DocumentPolicyIncludeJSCallStacksInCrashReports: Enable features for unresponsive renderer js call stacks
 // EarlyEstablishGpuChannel,EstablishGpuChannelAsync: Enable features for early establish gpu channel
 // speed up the startup time
 // https://github.com/microsoft/vscode/pull/241640/files
-app.commandLine.appendSwitch(
-  'enable-features',
-  'DocumentPolicyIncludeJSCallStacksInCrashReports,EarlyEstablishGpuChannel,EstablishGpuChannelAsync'
-)
+const features = [
+  'DocumentPolicyIncludeJSCallStacksInCrashReports',
+  'EarlyEstablishGpuChannel',
+  'EstablishGpuChannelAsync'
+]
+if (isLinux && process.env.XDG_SESSION_TYPE === 'wayland') {
+  features.push('GlobalShortcutsPortal')
+}
+app.commandLine.appendSwitch('enable-features', features.join(','))
 app.on('web-contents-created', (_, webContents) => {
   webContents.session.webRequest.onHeadersReceived((details, callback) => {
     callback({
@@ -129,7 +121,7 @@ if (!app.requestSingleInstanceLock()) {
     // Set app user model id for windows
     if (isWin) {
       app.setAppUserModelId('local.aerostudio.desktop')
-    } else {
+    } else if (!isAero) {
       electronApp.setAppUserModelId(import.meta.env.VITE_MAIN_BUNDLE_ID || 'com.kangfenmao.CherryStudio')
     }
 
@@ -162,9 +154,6 @@ if (!app.requestSingleInstanceLock()) {
     registerIpc(mainWindow, app)
 
     replaceDevtoolsFont(mainWindow)
-
-    // Setup deep link for AppImage on Linux
-    await setupAppImageDeepLink()
 
     if (isDev) {
       installExtension([REDUX_DEVTOOLS, REACT_DEVELOPER_TOOLS])
@@ -205,7 +194,7 @@ if (!app.requestSingleInstanceLock()) {
   })
 
   // Leave the system's cherrystudio:// handler with the original application.
-  if (!isWin) registerProtocolClient(app)
+  if (!isAero) registerProtocolClient(app)
 
   // macOS specific: handle protocol when app is already running
 

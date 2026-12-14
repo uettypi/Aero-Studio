@@ -2,7 +2,7 @@ import * as fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { isDev, isLinux, isPortable, isWin } from '@main/constant'
+import { isAero, isDev, isLinux, isPortable } from '@main/constant'
 import { HOME_CHERRY_DIR } from '@shared/config/constant'
 import { app } from 'electron'
 
@@ -22,9 +22,9 @@ function getDataLocationDir() {
 }
 
 export function initAppDataDir() {
-  if (isWin) {
+  if (isAero) {
     const override = app.commandLine.getSwitchValue('user-data-dir')
-    const base = process.env.PORTABLE_EXECUTABLE_DIR || app.getPath('appData')
+    const base = (isPortable && process.env.PORTABLE_EXECUTABLE_DIR) || app.getPath('appData')
     const defaultPath = path.join(base, isDev ? 'Aero Studio Dev' : app.getName())
     const profile = override ? path.resolve(override) : (app.isPackaged && getAppDataPathFromConfig()) || defaultPath
     fs.mkdirSync(profile, { recursive: true })
@@ -54,16 +54,16 @@ function getAppDataPathFromConfig() {
     if (isLinux && process.env.APPIMAGE) {
       // 如果是 AppImage 打包的应用，直接使用 APPIMAGE 环境变量
       // 这样可以确保获取到正确的可执行文件路径
-      executablePath = path.join(path.dirname(process.env.APPIMAGE), 'cherry-studio.appimage')
+      executablePath = path.join(path.dirname(process.env.APPIMAGE), 'aero-studio.appimage')
     }
 
-    if (isWin && isPortable) {
+    if (isPortable) {
       executablePath = path.join(process.env.PORTABLE_EXECUTABLE_DIR || '', 'aero-studio-portable.exe')
     }
 
     let appDataPath = null
     // 兼容旧版本
-    if (!isWin && typeof config.appDataPath === 'string') {
+    if (!isAero && typeof config.appDataPath === 'string') {
       appDataPath = config.appDataPath
       // 将旧版本数据迁移到新版本
       appDataPath && updateAppDataConfig(appDataPath)
@@ -94,11 +94,11 @@ export function updateAppDataConfig(appDataPath: string) {
   const configPath = path.join(configDir, 'config.json')
   let executablePath = app.getPath('exe')
   if (isLinux && process.env.APPIMAGE) {
-    executablePath = path.join(path.dirname(process.env.APPIMAGE), 'cherry-studio.appimage')
+    executablePath = path.join(path.dirname(process.env.APPIMAGE), 'aero-studio.appimage')
   }
 
   // 如果是 Windows 可移植版本，则使用 PORTABLE_EXECUTABLE_FILE 环境变量
-  if (isWin && isPortable) {
+  if (isPortable) {
     executablePath = path.join(process.env.PORTABLE_EXECUTABLE_DIR || '', 'aero-studio-portable.exe')
   }
 

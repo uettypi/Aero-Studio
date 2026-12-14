@@ -39,7 +39,8 @@ vi.mock('electron', () => ({
 }))
 
 describe('file', () => {
-  const profile = process.platform === 'win32' ? '/mock/userData' : '/mock/home/.cherrystudio'
+  const isAeroPlatform = process.platform === 'win32' || process.platform === 'linux'
+  const profile = isAeroPlatform ? '/mock/userData' : '/mock/home/.cherrystudio'
   beforeEach(() => {
     vi.clearAllMocks()
 
@@ -227,7 +228,7 @@ describe('file', () => {
   describe('getTempDir', () => {
     it('should return correct temp directory path', () => {
       const tempDir = getTempDir()
-      expect(tempDir).toBe(process.platform === 'win32' ? '/mock/temp/AeroStudio' : '/mock/temp/CherryStudio')
+      expect(tempDir).toBe(isAeroPlatform ? '/mock/temp/AeroStudio' : '/mock/temp/CherryStudio')
     })
   })
 

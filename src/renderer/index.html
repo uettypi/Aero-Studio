@@ -37,7 +37,7 @@
       <img src="/src/assets/images/logo.png" />
     </div>
     <script>
-      if (window.electron?.process?.platform === 'win32') document.title = 'Aero Studio'
+      if (['win32', 'win64', 'linux'].includes(window.electron?.process?.platform)) document.title = 'Aero Studio'
       console.time('init')
     </script>
     <script type="module" src="/src/init.ts"></script>

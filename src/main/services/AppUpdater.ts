@@ -1,5 +1,5 @@
 import { loggerService } from '@logger'
-import { isWin } from '@main/constant'
+import { isAero } from '@main/constant'
 import { getIpCountry } from '@main/utils/ipService'
 import { generateUserAgent } from '@main/utils/systemInfo'
 import { FeedUrl, UpdateConfigUrl, UpdateMirror, UpgradeChannel } from '@shared/config/constant'
@@ -51,8 +51,8 @@ export default class AppUpdater {
   private updateCheckResult: UpdateCheckResult | null = null
 
   constructor() {
-    // Aero Studio has no Windows update feed. Never install an upstream build.
-    if (isWin) {
+    // Aero Studio has no update feed. Never install an upstream build.
+    if (isAero) {
       this.setAutoUpdate(false)
       return
     }
@@ -99,8 +99,8 @@ export default class AppUpdater {
   }
 
   public setAutoUpdate(isActive: boolean) {
-    autoUpdater.autoDownload = !isWin && isActive
-    autoUpdater.autoInstallOnAppQuit = !isWin && isActive
+    autoUpdater.autoDownload = !isAero && isActive
+    autoUpdater.autoInstallOnAppQuit = !isAero && isActive
   }
 
   private _getChannelByVersion(version: string) {
@@ -269,7 +269,7 @@ export default class AppUpdater {
   }
 
   public async checkForUpdates() {
-    if (isWin) {
+    if (isAero) {
       return {
         currentVersion: app.getVersion(),
         updateInfo: null
@@ -305,7 +305,7 @@ export default class AppUpdater {
   }
 
   public quitAndInstall() {
-    if (isWin) return
+    if (isAero) return
     app.isQuitting = true
     setImmediate(() => autoUpdater.quitAndInstall())
   }
