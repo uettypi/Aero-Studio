@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx="0.54" cy="0.93" r="0.87"><stop offset="0" stop-color="#efffff"/><stop offset="0.33" stop-color="#5eeaff"/><stop offset="0.6" stop-color="#17aafb"/><stop offset="0.89" stop-color="#0752be"/><stop offset="1" stop-color="#063582"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <radialGradient id="emerald" cx="0.47" cy="1" r="0.9"><stop offset="0" stop-color="#ddffa3"/><stop offset="0.37" stop-color="#82d53f"/><stop offset="0.83" stop-color="#258810"/><stop offset="1" stop-color="#297a23"/></radialGradient>
+  </defs>
+  <ellipse cx="33" cy="59" rx="30" ry="4.6" fill="url(#shadow)"/>
+  <g transform="translate(1 10) rotate(-11) scale(1.31)">
+    <rect width="27" height="27" rx="5.8" fill="url(#blue)" stroke="#175388" stroke-width="1.9"/>
+    <rect x="1.5" y="1.5" width="24" height="24" rx="4" fill="none" stroke="url(#lip)" stroke-width="1.2"/>
+    <path d="M2 14V6Q2 2 6 2H21Q25 2 25 6V10Q16 15 2 14" fill="url(#shine)"/>
+    <path d="M6 21L12 6H15L21 21M9 16H18" transform="translate(0 1)" stroke="#164960" opacity=".82" stroke-width="3.8" fill="none"/>
+    <path d="M6 21L12 6H15L21 21M9 16H18" stroke="white" stroke-width="2.6" fill="none"/>
+  </g>
+  <g transform="translate(30 23) rotate(8) scale(1.19)">
+    <rect width="27" height="27" rx="5.8" fill="url(#emerald)" stroke="#33702b" stroke-width="1.9"/>
+    <rect x="1.5" y="1.5" width="24" height="24" rx="4" fill="none" stroke="url(#lip)" stroke-width="1.2"/>
+    <path d="M2 14V6Q2 2 6 2H21Q25 2 25 6V10Q16 15 2 14" fill="url(#shine)"/>
+    <path d="M5.5 9H21.5M13 5L14 9M18.5 9Q16 18 5.5 22M8.8 9Q11 18 21 22" transform="translate(0 1)" stroke="#164960" opacity=".82" stroke-width="3.8" fill="none"/>
+    <path d="M5.5 9H21.5M13 5L14 9M18.5 9Q16 18 5.5 22M8.8 9Q11 18 21 22" stroke="white" stroke-width="2.6" fill="none"/>
+  </g>
+</svg>

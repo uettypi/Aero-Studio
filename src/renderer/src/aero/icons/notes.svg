@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <linearGradient id="paper" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fffab9"/><stop offset="0.52" stop-color="#ffe678"/><stop offset="0.94" stop-color="#ffcf48"/><stop offset="1" stop-color="#f7b421"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="0"><stop offset="0" stop-color="#06447f"/><stop offset="0.24" stop-color="#258eff"/><stop offset="0.48" stop-color="#5cefff"/><stop offset="0.75" stop-color="#2785f7"/><stop offset="1" stop-color="#045e9a"/></linearGradient>
+    <linearGradient id="steel" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f6fcff"/><stop offset="0.26" stop-color="#cfdee9"/><stop offset="0.55" stop-color="#90a9be"/><stop offset="1" stop-color="#465d6e"/></linearGradient>
+  </defs>
+  <ellipse cx="30" cy="58" rx="29" ry="5.4" fill="url(#shadow)"/>
+  <rect x="4" y="10" width="44" height="50" rx="3" fill="#b77515" stroke="#744913" stroke-width="2"/>
+  <rect x="4" y="7" width="44" height="50" rx="3" fill="url(#paper)" stroke="#a66b00" stroke-width="2"/>
+  <rect x="6" y="9" width="40" height="46" rx="2" fill="none" stroke="url(#lip)" stroke-width="1.6"/>
+  <path d="M13 21H37M13 29H32M13 37H25M13 45H18" fill="none" stroke="#b3871e" stroke-width="2.7"/>
+  <path d="M13 4V12M22 4V12M31 4V12M40 4V12" fill="none" stroke="#374c6b" stroke-width="5.2"/>
+  <path d="M12 4V10M21 4V10M30 4V10M39 4V10" fill="none" stroke="#d7f6ff" stroke-width="1.8"/>
+  <path d="M19 52L39 30L47 31V40Z" fill="#2c5982" opacity=".27"/>
+  <g transform="translate(-4 6) rotate(40 42 27)">
+    <path d="M35 2Q35 -2 39 -2H45Q49 -2 49 2V45L42 56L35 45Z" fill="url(#gold)" stroke="#10377c" stroke-width="2.3"/>
+    <path d="M35 2Q35 -2 39 -2H45Q49 -2 49 2V6H35Z" fill="#f85852" stroke="#a22b18" stroke-width="2"/>
+    <path d="M35 6H49V12H35Z" fill="url(#steel)" stroke="#555c71" stroke-width="1.9"/>
+    <path d="M35 45Q38 41 40 45Q42 41 44 45Q46 41 49 45L42 56Z" fill="#f9dfaf" stroke="#83431a" stroke-width="1.8"/>
+    <path d="M39 52H45L42 57Z" fill="#153349" stroke="#153349" stroke-width="1.7"/>
+    <path d="M38 15V39M38 1H42" stroke="white" opacity=".8" stroke-width="1.9"/>
+  </g>
+</svg>

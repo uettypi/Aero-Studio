@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx="0.54" cy="0.93" r="0.87"><stop offset="0" stop-color="#efffff"/><stop offset="0.33" stop-color="#5eeaff"/><stop offset="0.6" stop-color="#17aafb"/><stop offset="0.89" stop-color="#0752be"/><stop offset="1" stop-color="#063582"/></radialGradient>
+    <linearGradient id="paper" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.52" stop-color="#f8fdff"/><stop offset="0.94" stop-color="#c3e6ff"/><stop offset="1" stop-color="#96bee8"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="0"><stop offset="0" stop-color="#db5805"/><stop offset="0.24" stop-color="#ff9618"/><stop offset="0.48" stop-color="#ffeb77"/><stop offset="0.75" stop-color="#ffc121"/><stop offset="1" stop-color="#c9520a"/></linearGradient>
+    <linearGradient id="steel" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f6fcff"/><stop offset="0.26" stop-color="#cfdee9"/><stop offset="0.55" stop-color="#90a9be"/><stop offset="1" stop-color="#465d6e"/></linearGradient>
+  </defs>
+  <ellipse cx="30" cy="58" rx="29" ry="5.4" fill="url(#shadow)"/>
+  <path d="M7 4H35L48 17V56Q48 59 45 59H7Q4 59 4 56V7Q4 4 7 4Z" fill="url(#paper)" stroke="#386890" stroke-width="2.4"/>
+  <path d="M35 4V17H48Z" fill="url(#blue)" stroke="#386890" stroke-width="2"/>
+  <path d="M12 16H26M12 24H35M12 32H30M12 40H21M12 49H17" fill="none" stroke="#589adb" stroke-width="3.3"/>
+  <path d="M19 52L39 30L47 31V40Z" fill="#2c5982" opacity=".27"/>
+  <g transform="translate(-4 1) rotate(40 42 27)">
+    <path d="M35 2Q35 -2 39 -2H45Q49 -2 49 2V45L42 56L35 45Z" fill="url(#gold)" stroke="#83431a" stroke-width="2.3"/>
+    <path d="M35 2Q35 -2 39 -2H45Q49 -2 49 2V6H35Z" fill="#f85852" stroke="#a22b18" stroke-width="2"/>
+    <path d="M35 6H49V12H35Z" fill="url(#steel)" stroke="#555c71" stroke-width="1.9"/>
+    <path d="M35 45Q38 41 40 45Q42 41 44 45Q46 41 49 45L42 56Z" fill="#f9dfaf" stroke="#83431a" stroke-width="1.8"/>
+    <path d="M39 52H45L42 57Z" fill="#153349" stroke="#153349" stroke-width="1.7"/>
+    <path d="M38 15V39M38 1H42" stroke="white" opacity=".8" stroke-width="1.9"/>
+  </g>
+</svg>

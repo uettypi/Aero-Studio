@@ -1,0 +1,414 @@
+/* Keep all three panes inside the client area, including with the top navigation layout. */
+html.aero .aero-settings {
+  --settings-width: clamp(166px, 16vw, 224px);
+  --settings-section: linear-gradient(145deg, var(--aero-field) 55%, var(--aero-surface));
+  min-height: 0;
+  min-width: 0;
+  color: var(--aero-ink);
+  font-family: var(--aero-font);
+
+  #content-container {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .aero-settings-main,
+  .aero-settings-main > *,
+  .aero-mcp-details {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .aero-settings-main,
+  .aero-settings-scroll {
+    background: var(--aero-page);
+  }
+
+  .aero-settings-scroll {
+    max-height: 100%;
+    min-width: 0;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      display: block;
+    }
+  }
+
+  .aero-settings-nav {
+    background: var(--aero-pane);
+    width: var(--settings-width);
+    border-right: 1px solid var(--aero-line);
+    box-shadow: inset 0 0 0 1px var(--aero-rim);
+    padding: 8px;
+    gap: clamp(1px, 0.3vh, 4px);
+
+    .ant-divider {
+      margin: 3px 1px;
+      border-color: var(--color-border);
+      box-shadow: 0 1px var(--aero-rim);
+    }
+
+    a {
+      flex-shrink: 0;
+      border-radius: 5px;
+    }
+
+    a[href$='/provider'] {
+      --icon: url('./icons/agents.svg');
+    }
+    a[href$='/model'] {
+      --icon: url('./icons/agent.svg');
+    }
+    a[href$='/general'] {
+      --icon: url('./icons/settings.svg');
+    }
+    a[href$='/display'] {
+      --icon: url('./icons/paintings.svg');
+    }
+    a[href$='/data'] {
+      --icon: url('./icons/backup.svg');
+    }
+    a[href$='/mcp'] {
+      --icon: url('./icons/mcp.svg');
+    }
+    a[href$='/notes'] {
+      --icon: url('./icons/notes.svg');
+    }
+    a[href$='/websearch'] {
+      --icon: url('./icons/browser.svg');
+    }
+    a[href$='/memory'] {
+      --icon: url('./icons/idea.svg');
+    }
+    a[href$='/api-server'] {
+      --icon: url('./icons/terminal.svg');
+    }
+    a[href$='/docprocess'] {
+      --icon: url('./icons/files.svg');
+    }
+    a[href$='/quickphrase'] {
+      --icon: url('./icons/chat.svg');
+    }
+    a[href$='/shortcut'] {
+      --icon: url('./icons/launchpad.svg');
+    }
+    a[href$='/quickAssistant'] {
+      --icon: url('./icons/user.svg');
+    }
+    a[href$='/selectionAssistant'] {
+      --icon: url('./icons/write.svg');
+    }
+    a[href$='/about'] {
+      --icon: url('./icons/cherry.svg');
+    }
+
+    li {
+      padding: clamp(2px, 0.5vh, 6px) 8px;
+      font-size: 14px;
+      line-height: 18px;
+      text-shadow: 0 1px var(--aero-rim);
+      overflow-wrap: anywhere;
+
+      > svg,
+      > .anticon {
+        display: none;
+      }
+
+      &::before {
+        content: '';
+        flex: 0 0 24px;
+        height: 24px;
+        background: var(--icon) center / contain no-repeat;
+      }
+    }
+  }
+
+  .aero-settings-nav li,
+  .aero-settings-provider,
+  :is(.aero-mcp-nav, .aero-data-nav) > div:has(.ant-typography) {
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--aero-ink);
+    transition:
+      border-color 120ms,
+      box-shadow 120ms;
+
+    &:hover {
+      background: var(--aero-band);
+      border-color: var(--aero-line);
+      box-shadow: inset 0 0 0 1px var(--aero-rim);
+    }
+
+    &.active {
+      border-color: #378db9;
+      background: var(--aero-hover);
+      box-shadow: var(--aero-bevel);
+    }
+
+    &:active {
+      background: var(--aero-press);
+      box-shadow: inset 0 1px 3px #073d6d4a;
+    }
+  }
+
+  .aero-settings-providers,
+  .aero-data-nav,
+  .aero-mcp-nav {
+    flex-shrink: 0;
+    width: calc(var(--settings-width) + 10px);
+    height: 100%;
+    background: linear-gradient(var(--aero-surface), var(--aero-field) 110px);
+    border-right: 1px solid var(--aero-line);
+    box-shadow: inset -1px 0 5px #12436b1a;
+  }
+
+  .aero-settings-provider {
+    .text-nowrap {
+      min-width: 0;
+      margin-left: 7px;
+    }
+
+    .ant-avatar {
+      flex-shrink: 0;
+      background-color: white;
+      box-shadow: 0 1px 2px #143a5840;
+    }
+
+    .ant-tag {
+      color: #173c07;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 16px;
+      background: linear-gradient(#ebffd4, #b9ec76 46%, #89cd37 50%, #c5f571);
+      border-color: #6da034;
+    }
+  }
+
+  .aero-settings-title,
+  .aero-settings-subtitle,
+  .aero-api-header h3 {
+    font-weight: 600;
+    color: var(--aero-ink);
+    text-shadow: 0 1px var(--aero-rim);
+  }
+
+  .aero-settings-title {
+    font-size: 16px;
+  }
+
+  .aero-settings-row {
+    gap: 10px;
+    min-height: 28px;
+  }
+
+  .aero-settings-description,
+  .aero-settings-help {
+    font-size: 12px;
+    color: var(--aero-muted);
+    opacity: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .aero-settings-group,
+  .aero-api-config,
+  .aero-mcp-card,
+  .aero-memory-item,
+  .ant-card {
+    background: var(--settings-section);
+    border: 1px solid var(--aero-line);
+    border-radius: 6px;
+    box-shadow: var(--aero-bevel);
+  }
+
+  .aero-settings-group {
+    margin-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .aero-settings-group > .aero-settings-title:first-child,
+  .aero-settings-fold,
+  .ant-card-head {
+    padding: 8px 16px;
+    background: var(--aero-band);
+    color: var(--aero-ink);
+    border-bottom: 1px solid var(--aero-line);
+    border-radius: 5px 5px 0 0;
+    box-shadow: inset 0 1px var(--aero-rim);
+  }
+
+  .aero-settings-group > .aero-settings-title:first-child {
+    margin: -16px -16px 12px;
+
+    + .ant-divider {
+      display: none;
+    }
+  }
+
+  .aero-settings-fold,
+  .aero-provider-details > .aero-settings-title:first-child {
+    background: var(--aero-glass);
+    padding: 8px 12px;
+    border: 1px solid var(--aero-line);
+    border-radius: 5px;
+    box-shadow: var(--aero-bevel);
+  }
+
+  .aero-settings-fold:hover {
+    background: var(--aero-hover);
+  }
+
+  .aero-provider-details > .aero-settings-title:first-child {
+    margin-bottom: 8px;
+
+    + .ant-divider {
+      display: none;
+    }
+  }
+
+  .aero-mcp-main,
+  .aero-mcp-details > :not(.aero-mcp-back) {
+    height: 100%;
+  }
+
+  .aero-data-nav,
+  .aero-mcp-nav {
+    padding: 10px 8px;
+
+    > div {
+      flex-shrink: 0;
+    }
+
+    .ant-typography {
+      color: var(--aero-ink);
+    }
+
+    svg {
+      color: var(--aero-accent);
+    }
+  }
+
+  .aero-mcp-back {
+    background: var(--aero-glass);
+    border-bottom: 1px solid var(--aero-line);
+  }
+
+  .aero-mcp-card,
+  .aero-memory-item {
+    &:hover {
+      border-color: var(--aero-accent);
+      box-shadow:
+        var(--aero-bevel),
+        0 0 5px #61c9ff7d;
+    }
+  }
+
+  .aero-memory-toolbar,
+  .aero-memory-toolbar > .ant-space,
+  .aero-mcp-toolbar,
+  .aero-mcp-toolbar > div,
+  .aero-api-header,
+  .aero-api-panel {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .aero-memory-item .memory-meta {
+    color: var(--aero-muted);
+  }
+
+  .aero-phrases {
+    height: auto;
+  }
+
+  .aero-memory .ant-empty-image:has(.lucide-brain),
+  .aero-mcp-details .ant-empty-image {
+    height: 62px;
+    background: url('./icons/idea.svg') center / contain no-repeat;
+
+    svg {
+      display: none;
+    }
+  }
+
+  .aero-mcp-details .ant-empty-image {
+    background-image: url('./icons/mcp.svg');
+  }
+
+  .aero-api-header::before {
+    content: '';
+    width: 44px;
+    height: 44px;
+    background: url('./icons/terminal.svg') center / contain no-repeat;
+  }
+
+  .aero-api-panel {
+    background: var(--aero-band);
+    box-shadow: var(--aero-bevel);
+  }
+
+  .aero-api-light {
+    box-shadow:
+      inset 0 2px 2px #fff9,
+      inset 0 -2px 2px #0004,
+      0 1px 1px #062f5e44;
+  }
+
+  .aero-api-button {
+    padding: 6px;
+    background: var(--aero-glass);
+    border: 1px solid var(--aero-line);
+    border-radius: 50%;
+    box-shadow: var(--aero-bevel);
+
+    &:hover {
+      background: var(--aero-hover);
+    }
+    &:active {
+      background: var(--aero-press);
+    }
+  }
+
+  .aero-about {
+    border-radius: 5px;
+    background:
+      linear-gradient(
+        100deg,
+        var(--aero-field) 12%,
+        color-mix(in srgb, var(--aero-field) 91%, transparent) 60%,
+        transparent
+      ),
+      url('./meadow.webp') center 76% / cover;
+    padding: 18px 10px;
+
+    .ant-avatar {
+      background: transparent;
+      filter: drop-shadow(0 3px 2px #082f6144);
+    }
+  }
+
+  .aero-version {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--aero-muted);
+    font-size: 12px;
+    margin-top: 8px;
+  }
+
+  .aero-about-credits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 12px;
+
+    a {
+      color: var(--aero-accent);
+      font-size: 13px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

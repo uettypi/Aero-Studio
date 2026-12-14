@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <radialGradient id="body" cx="0.41" cy="0.28" r="0.76"><stop offset="0" stop-color="#f3ffff"/><stop offset="0.32" stop-color="#67ffef"/><stop offset="0.54" stop-color="#00cbc7"/><stop offset="0.8" stop-color="#00a592"/><stop offset="1" stop-color="#077078"/></radialGradient>
+  </defs>
+  <ellipse cx="32" cy="59" rx="30" ry="4.8" fill="url(#shadow)"/>
+  <g>
+    <path d="M7 49Q8 24 32 24T57 49C58 63 6 63 7 49Z" fill="url(#body)" stroke="#07646a" stroke-width="2"/>
+    <path d="M9 49Q10 26 32 26T55 49C55 60 8 60 9 49Z" fill="none" stroke="url(#lip)" stroke-width="1.5"/>
+    <path d="M10 47Q12 29 28 28L25 37Q18 38 10 47Z" fill="url(#shine)"/>
+    <ellipse cx="32" cy="31" rx="16" ry="10" fill="url(#shadow)"/>
+    <circle cx="32" cy="19" r="16.5" fill="url(#body)" stroke="#07646a" stroke-width="2"/>
+    <circle cx="32" cy="19" r="14.7" stroke="url(#lip)" fill="none" stroke-width="1.5"/>
+    <ellipse cx="30.4" cy="13.4" rx="11.9" ry="7.6" transform="rotate(-17 30 13)" fill="url(#shine)"/>
+    <path d="M22 14Q24 9 29 9" fill="none" stroke="#fff" stroke-width="2.2"/>
+  </g>
+</svg>

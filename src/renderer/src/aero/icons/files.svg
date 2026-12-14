@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <linearGradient id="paper" x1=".35" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.75" stop-color="#d7f1ff"/><stop offset="1" stop-color="#94b4d9"/></linearGradient>
+    <linearGradient id="back" x2="0" y2="1"><stop offset="0" stop-color="#ffeb91"/><stop offset="0.34" stop-color="#ffa60b"/><stop offset="1" stop-color="#c77914"/></linearGradient>
+    <linearGradient id="front" x1=".35" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffed9f"/><stop offset="0.38" stop-color="#ffd038"/><stop offset="1" stop-color="#ffa512"/></linearGradient>
+  </defs>
+  <ellipse cx="31" cy="56" rx="30" ry="5" fill="url(#shadow)"/>
+  <path d="M5 53L2 12Q2 8 6 8H22Q25 8 27 12L29 15H50Q54 15 54 19L56 54Z" fill="url(#back)" stroke="#985707" stroke-width="2"/>
+  <path d="M7 50L4 13Q4 10 7 10H21Q24 10 25 13L28 17H50Q52 17 52 20" fill="none" stroke="#fff5b9" stroke-width="1.6"/>
+  <path d="M7 51L6 22L49 18L50 50Z" fill="url(#paper)" stroke="#7394a8" stroke-width="1.3"/>
+  <path d="M8 51L10 19L55 22L52 51Z" fill="url(#paper)" stroke="#7394a8" stroke-width="1.3"/>
+  <path d="M9 56Q4 56 5 51L11 29Q12 25 16 25H59Q63 25 62 29L55 53Q54 56 51 56Z" fill="url(#front)" stroke="#a46100" stroke-width="2"/>
+  <path d="M9 54Q6 54 7 51L13 29Q14 27 17 27H58Q61 27 60 29L53 52Q52 54 50 54Z" fill="none" stroke="url(#lip)" stroke-width="1.8"/>
+  <path d="M11 40L14 30Q14 28 17 28H57Q61 28 59 32Q42 41 11 40Z" fill="url(#shine)"/>
+</svg>

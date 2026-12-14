@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx="0.54" cy="0.93" r="0.87"><stop offset="0" stop-color="#efffff"/><stop offset="0.33" stop-color="#5eeaff"/><stop offset="0.6" stop-color="#17aafb"/><stop offset="0.89" stop-color="#0752be"/><stop offset="1" stop-color="#063582"/></radialGradient>
+    <radialGradient id="green" cx="0.56" cy="0.93" r="0.89"><stop offset="0" stop-color="#faffb7"/><stop offset="0.31" stop-color="#c6f962"/><stop offset="0.58" stop-color="#7ddb1e"/><stop offset="0.88" stop-color="#28914b"/><stop offset="1" stop-color="#196a29"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <radialGradient id="red" cx="0.56" cy="0.93" r="0.85"><stop offset="0" stop-color="#ffec94"/><stop offset="0.58" stop-color="#ff7114"/><stop offset="1" stop-color="#d12000"/></radialGradient>
+    <radialGradient id="gold" cx="0.56" cy="0.93" r="0.9"><stop offset="0" stop-color="#fff6b4"/><stop offset="0.65" stop-color="#ffcc24"/><stop offset="1" stop-color="#ff8100"/></radialGradient>
+  </defs>
+  <ellipse cx="32" cy="59" rx="31" ry="5" fill="url(#shadow)"/>
+  <g transform="translate(3 3)">
+    <rect width="27" height="27" rx="7" fill="url(#blue)" stroke="#1a588a" stroke-width="1.9"/>
+    <rect x="1.5" y="1.5" width="24" height="24" rx="5.6" fill="none" stroke="url(#lip)" stroke-width="1.2"/>
+    <path d="M2 14V6Q2 2 6 2H21Q25 2 25 6V10Q16 15 2 14" fill="url(#shine)"/><path d="M7 13L13 7L20 13V21H7Z" fill="#fff"/>
+  </g>
+  <g transform="translate(34 3)">
+    <rect width="27" height="27" rx="7" fill="url(#green)" stroke="#387723" stroke-width="1.9"/>
+    <rect x="1.5" y="1.5" width="24" height="24" rx="5.6" fill="none" stroke="url(#lip)" stroke-width="1.2"/>
+    <path d="M2 14V6Q2 2 6 2H21Q25 2 25 6V10Q16 15 2 14" fill="url(#shine)"/><path d="M6 10H21V19Q13 22 6 19Z" fill="#fff"/><path d="M6 10L13 15L21 10" fill="none" stroke="#458328" stroke-width="1.8"/>
+  </g>
+  <g transform="translate(3 34)">
+    <rect width="27" height="27" rx="7" fill="url(#red)" stroke="#9a3014" stroke-width="1.9"/>
+    <rect x="1.5" y="1.5" width="24" height="24" rx="5.6" fill="none" stroke="url(#lip)" stroke-width="1.2"/>
+    <path d="M2 14V6Q2 2 6 2H21Q25 2 25 6V10Q16 15 2 14" fill="url(#shine)"/><path d="M9 6L21 13L9 21Z" fill="#fff"/>
+  </g>
+  <g transform="translate(34 34)">
+    <rect width="27" height="27" rx="7" fill="url(#gold)" stroke="#996300" stroke-width="1.9"/>
+    <rect x="1.5" y="1.5" width="24" height="24" rx="5.6" fill="none" stroke="url(#lip)" stroke-width="1.2"/>
+    <path d="M2 14V6Q2 2 6 2H21Q25 2 25 6V10Q16 15 2 14" fill="url(#shine)"/><path d="M13 4L16 10L23 11L18 15L19 22L13 19L7 22L8 15L3 11L10 10Z" fill="#fff"/>
+  </g>
+</svg>

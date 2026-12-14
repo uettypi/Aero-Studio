@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <linearGradient id="frame" x2="0" y2="1"><stop offset="0" stop-color="#6ee7ff"/><stop offset="0.25" stop-color="#1a86dc"/><stop offset="1" stop-color="#305d8c"/></linearGradient>
+    <linearGradient id="screen" x2="0" y2="1"><stop offset="0" stop-color="#00274a"/><stop offset="0.6" stop-color="#00203c"/><stop offset="1" stop-color="#0c3e52"/></linearGradient>
+  </defs>
+  <ellipse cx="32" cy="55" rx="31" ry="6" fill="url(#shadow)"/>
+  <rect x="2" y="7" width="60" height="49" rx="6" fill="url(#frame)" stroke="#183d6a" stroke-width="2.2"/>
+  <rect x="3.7" y="8.5" width="56.6" height="45.5" rx="4.1" fill="none" stroke="url(#lip)" stroke-width="1.6"/>
+  <path d="M5 16Q4 9 10 9H54Q59 9 59 14Q32 20 5 16Z" fill="url(#shine)"/>
+  <rect x="7" y="19" width="50" height="32" rx="1" fill="url(#screen)" stroke="#114564" stroke-width="1.6"/>
+  <path d="M8 20H56V26Q39 35 8 37Z" fill="url(#shine)" opacity=".29"/>
+  <path d="M15 27L27 35L15 43" fill="none" stroke="#bcff65" stroke-width="4.9"/>
+  <path d="M32 43H46" stroke="#fff" stroke-width="3.9"/>
+  <path d="M9 13H23" stroke="white" stroke-width="3"/>
+  <rect x="45" y="8" width="12" height="8" rx="2" fill="#ff6247" stroke="#983731" stroke-width="1.4"/>
+  <path d="M48 10H54" stroke="#ffe1bb" stroke-width="1.6"/>
+</svg>

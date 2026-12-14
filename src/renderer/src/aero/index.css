@@ -1,0 +1,323 @@
+body.aero {
+  --caption-height: 34px;
+  --toolbar-height: 44px;
+
+  --navbar-height: var(--toolbar-height);
+  --font-family: var(--aero-font);
+  --color-text-secondary: var(--aero-muted);
+  --color-list-item: var(--aero-selected);
+  --color-list-item-hover: var(--color-hover);
+  --modal-background: var(--aero-surface);
+  --color-group-background: var(--aero-field);
+  --sidebar-width: 64px;
+  --assistants-width: clamp(224px, 20vw, 266px);
+  --topic-list-width: var(--assistants-width);
+  --list-item-border-radius: 5px;
+  --color-primary: var(--aero-accent);
+  --color-primary-soft: #158cd3aa;
+  --color-primary-mute: #1591e229;
+  --color-text: var(--aero-ink);
+  --color-text-1: var(--aero-ink);
+  --color-text-2: var(--aero-muted);
+  --color-text-3: #546f85;
+  --color-icon: #235376;
+  --color-icon-white: var(--aero-ink);
+  --color-link: var(--aero-accent);
+  --color-background: var(--aero-surface);
+  --color-background-soft: #eaf5fd;
+  --color-background-mute: #d9ecf8;
+  --color-active: var(--aero-selected);
+  --color-border: #89adc7a6;
+  --color-border-soft: #739fbd54;
+  --color-border-mute: #729fbc38;
+  --color-hover: #d8f1ff;
+  --color-code-background: #e0eef8;
+  --navbar-background: transparent;
+  --chat-background: #eff8ff;
+  --chat-background-user: linear-gradient(#efffda, #d8f6b6);
+  --chat-background-assistant: linear-gradient(#fff, #f6fbff);
+  --chat-text-user: #173e19;
+  --aero-toolbar: linear-gradient(#fdfefeeb, #e4f2fddb 48%, #c4def3ed 50%, #dfedfae6);
+  --aero-chat-pane: linear-gradient(#e3f4ffed, #f9fdffed 18%, #f6fcfff2 65%, #d5f2ffd6);
+  --aero-pane-line: #6296b5;
+
+  --aero-page: linear-gradient(155deg, #92d3f84a, transparent 42%), var(--aero-surface);
+  --aero-pane:
+    radial-gradient(ellipse 170% 45% at 10% 114%, #63e4c354, transparent 98%),
+    radial-gradient(ellipse 152% 48% at 121% 110%, #77c9f55e 72%, #ffffff52 72.4%, transparent 73%),
+    linear-gradient(100deg, #ffffff40, transparent 88%, #477e9f14), linear-gradient(#d0ecfc, #f8fcff 46%, #d0ecfc);
+  --aero-band: linear-gradient(var(--aero-surface), var(--aero-selected));
+
+  &[theme-mode='dark'] {
+    --aero-page: linear-gradient(155deg, #315c7866, transparent 50%), var(--aero-surface);
+    --aero-pane:
+      radial-gradient(ellipse 170% 45% at 10% 114%, #34bb952b, transparent 98%),
+      radial-gradient(ellipse 152% 48% at 121% 110%, #1d7ab344 72%, #b2e6ff40 72.4%, transparent 73%),
+      linear-gradient(#203f5a, #162f46 46%, #0b324e);
+  }
+
+  --aero-photo: url('./meadow.webp');
+  background: #59bdf1 var(--aero-photo) center / 100% 100% no-repeat;
+  color: var(--aero-ink);
+  font-family: var(--aero-font);
+
+  &[theme-mode='dark'] {
+    --color-icon: #c9ebff;
+    --color-text-3: #96b8d1;
+    --color-background-soft: #19384f;
+    --color-background-mute: #224661;
+    --color-hover: #204564;
+    --color-code-background: #0b1f32;
+    --chat-background: #0b2237;
+    --chat-background-user: linear-gradient(#295947, #163a34);
+    --chat-background-assistant: linear-gradient(#204562, #152e46);
+    --chat-text-user: #e1ffe7;
+    --aero-toolbar: linear-gradient(#3c5f7af2, #28465fe8 48%, #0f2b40f2 50%, #173f59f7);
+    --aero-chat-pane: linear-gradient(#142f47f7, #10273df2);
+    --aero-pane-line: #395c78;
+    background-color: #122e44;
+    background-image: linear-gradient(#042445b8, #042445c9), var(--aero-photo);
+  }
+
+  #root {
+    padding-top: var(--caption-height);
+    box-sizing: border-box;
+    min-height: 0;
+  }
+
+  .minapp-drawer .ant-drawer-content {
+    border: 0;
+    border-radius: 0;
+    .ant-drawer-header {
+      background: var(--aero-toolbar);
+      padding-block: 0;
+    }
+  }
+
+  #spinner {
+    background: var(--aero-photo) center / cover;
+    img {
+      content: url('./icons/cherry.svg');
+    }
+  }
+
+  .aero-caption {
+    -webkit-app-region: drag;
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--caption-height);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    user-select: none;
+    padding-left: 9px;
+    font-size: 13px;
+    color: #092d50;
+    text-shadow:
+      0 0 2px white,
+      0 0 6px white,
+      0 0 10px white;
+    background:
+      linear-gradient(
+        115deg,
+        #ffffff54 7%,
+        #ffffff12 9% 15%,
+        #ffffff50 16% 17%,
+        transparent 20% 66%,
+        #ffffff33 70% 78%,
+        transparent 80%
+      ), radial-gradient(ellipse 250px 32px at 84px 50%, #f5ffffd4, transparent),
+      linear-gradient(#dff6ffad, #8ed2f67d 47%, #3c8aca70 53%, #8cd9ff99);
+    border-bottom: 1px solid #407c9f;
+    box-shadow:
+      inset 0 1px 0 #fff9,
+      inset 0 -1px 0 #e8ffffab;
+
+    img {
+      width: 20px;
+      height: 20px;
+    }
+    span {
+      font-weight: 500;
+    }
+  }
+
+  [data-navbar] {
+    min-height: var(--toolbar-height);
+    max-height: var(--toolbar-height);
+    background: var(--aero-toolbar);
+    box-shadow:
+      inset 0 1px var(--aero-rim),
+      inset 0 -1px var(--aero-rim);
+    color: var(--aero-ink);
+    border-bottom: 1px solid var(--aero-pane-line);
+    font-family: var(--aero-font);
+    &:not(.home-navbar) {
+      padding-inline: 16px;
+      font-size: 15px;
+      text-shadow: 0 1px var(--aero-rim);
+    }
+  }
+
+  #content-container {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--aero-surface);
+  }
+
+  #app-sidebar {
+    height: 100%;
+    background: linear-gradient(90deg, #e4faff8c, #99d8ff6b 52%, #4193c754);
+    border-right: 1px solid var(--aero-pane-line);
+    box-shadow:
+      inset 1px 0 0 #fff8,
+      inset -1px 0 0 #fff9;
+    backdrop-filter: blur(9px);
+    padding: 10px 0;
+
+    > .ant-avatar {
+      width: 41px;
+      height: 41px;
+      border-radius: 7px;
+      background: var(--aero-glass);
+      border: 1px solid var(--aero-pane-line);
+      padding: 2px;
+      box-shadow: var(--aero-bevel);
+      &:hover {
+        box-shadow:
+          var(--aero-bevel),
+          0 0 7px white;
+      }
+    }
+
+    .rail-icon {
+      border-radius: 6px;
+      width: 48px;
+      height: clamp(34px, 6.15vh, 46px);
+      transition: box-shadow 120ms ease;
+      img {
+        width: clamp(26px, 4.35vh, 32px);
+        pointer-events: none;
+      }
+      &:hover,
+      &.active {
+        background: linear-gradient(#fff9, #fff3 46%, #00a6fd52 49%, #c7f9ffac);
+        box-shadow:
+          inset 0 0 0 1px #ffffffb3,
+          0 1px 3px #06507673;
+        border: 1px solid #22648eaf;
+      }
+      &.active {
+        background: radial-gradient(ellipse at 50% 110%, white, transparent 65%), var(--aero-blue);
+        box-shadow:
+          inset 0 0 0 1px #fffd,
+          0 0 6px #e6fbff;
+      }
+      &:active {
+        box-shadow: inset 0 2px 6px #0b335d88;
+      }
+    }
+  }
+
+  &[theme-mode='dark'] #app-sidebar {
+    background: linear-gradient(90deg, #193346a1, #09273f94);
+  }
+}
+
+/* The caption uses the same Electron controls and restore state as the original frame. */
+body.aero {
+  .aero-caption > div {
+    right: 7px;
+    height: 26px;
+    border: 1px solid #244d75;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow:
+      0 1px 1px #ffffffe0,
+      0 1px 4px #0338597a;
+    button {
+      width: 32px;
+      height: 100%;
+      border-left: 1px solid #244d75;
+      background: linear-gradient(#d8f3ffcc, #83b7d9aa 44%, #236699aa 48%, #74c3ef);
+      box-shadow: inset 0 0 0 1px #ffffff8a;
+      &:first-child {
+        border-left: none;
+        border-bottom-left-radius: 5px;
+      }
+      &:last-child {
+        width: 49px;
+        border-bottom-right-radius: 5px;
+        background: linear-gradient(#f7c3a2, #e17755 44%, #b9230c 48%, #e77544);
+      }
+      svg {
+        stroke-width: 3;
+        color: white;
+        filter: drop-shadow(0 1px 1px #022544) drop-shadow(0 -1px 0 #02254491);
+      }
+      &:hover {
+        box-shadow:
+          inset 0 0 10px #e4ffff,
+          0 0 9px 2px #0cd8ff;
+        filter: saturate(1.7) brightness(1.12);
+      }
+      &:last-child:hover {
+        box-shadow:
+          inset 0 0 8px #ffdfad,
+          0 0 10px 2px #ff5e28;
+      }
+      &:active {
+        filter: brightness(0.76);
+      }
+    }
+  }
+
+  #app-sidebar {
+    .rail-items {
+      width: 100%;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -webkit-app-region: no-drag;
+      padding-block: 3px;
+    }
+    button {
+      cursor: pointer;
+    }
+    .rail-icon:hover {
+      opacity: 1;
+    }
+    .rail-theme svg {
+      color: white;
+      filter: drop-shadow(0 1px 2px #003c64) drop-shadow(0 0 3px #006db1);
+    }
+  }
+
+  .aero-tab-strip {
+    gap: 8px;
+    [data-aero-tab] {
+      font-size: 13px;
+      border: 1px solid var(--aero-line);
+      box-shadow: var(--aero-bevel);
+      background: var(--aero-glass);
+      cursor: pointer;
+      &:hover {
+        background: var(--aero-hover);
+      }
+      &[data-aero-tab='selected'] {
+        background: var(--aero-blue);
+      }
+    }
+  }
+  @media (max-height: 660px) {
+    #app-sidebar {
+      padding-block: 6px;
+    }
+    #app-sidebar .rail-icon {
+      height: 33px;
+      img {
+        width: 25px;
+      }
+    }
+  }
+}

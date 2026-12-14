@@ -1,0 +1,178 @@
+body.aero {
+  --aero-ink: #113757;
+  --aero-muted: #395c72;
+  --aero-line: #82a8bf;
+  --aero-rim: #ffffffdb;
+  --aero-glass: linear-gradient(#f8fdffdd, #e7f5ffbb 47%, #c2e1f7cc 49%, #e0f7ffdf);
+  --aero-blue: linear-gradient(#daf7ff, #90dafc 47%, #45ace8 49%, #8de5ff);
+  --aero-hover: linear-gradient(#f3fdff, #c6edff 47%, #99dcfc 49%, #cef8ff);
+  --aero-press: linear-gradient(#8ac4e3, #b0e5fe);
+  --aero-surface: #f7fcff;
+  --aero-field: #fff;
+  --aero-selected: #c2eaff;
+  --aero-accent: #006ebc;
+  --aero-bevel: inset 0 0 0 1px var(--aero-rim), 0 1px 3px #11406333;
+  --aero-shadow: 0 5px 18px #053a5e40, 0 1px 3px #154b6e38;
+  --aero-font: 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+
+  &[theme-mode='dark'] {
+    --aero-ink: #f1fbff;
+    --aero-muted: #bad4e8;
+    --aero-line: #56809f;
+    --aero-rim: #caf3ff40;
+    --aero-glass: linear-gradient(#41657e, #284963 47%, #123049 49%, #214964);
+    --aero-blue: linear-gradient(#3688bd, #17649c 47%, #044e8b 49%, #1586bb);
+    --aero-hover: linear-gradient(#537e9e, #346891 47%, #1d5079 49%, #326d93);
+    --aero-press: linear-gradient(#0b395c, #205372);
+    --aero-surface: #11283b;
+    --aero-field: #0e2032;
+    --aero-selected: #17517a;
+    --aero-accent: #75d8ff;
+  }
+
+  :focus-visible,
+  .ant-btn:not(:disabled):focus-visible {
+    outline: 2px solid var(--aero-accent);
+    outline-offset: 2px;
+  }
+
+  .ant-input::placeholder,
+  .ant-select-selection-placeholder {
+    color: var(--aero-muted);
+    opacity: 0.78;
+  }
+
+  .ant-typography a,
+  a.ant-typography {
+    color: var(--aero-accent);
+  }
+
+  .ant-btn:is(.ant-btn-default, .ant-btn-primary):not(.ant-btn-circle, .ant-btn-dangerous),
+  button.aero-button {
+    background: var(--aero-glass);
+    box-shadow: var(--aero-bevel);
+    color: var(--aero-ink);
+    border: 1px solid var(--aero-line);
+    border-radius: 5px;
+    transition:
+      box-shadow 120ms ease-out,
+      border-color 120ms ease-out;
+
+    &:is(.ant-btn-primary, .aero-primary):enabled {
+      background: var(--aero-blue);
+      border-color: #2379a8;
+    }
+
+    &:hover:enabled {
+      border-color: #008cce;
+      background: var(--aero-hover);
+      color: var(--aero-ink);
+      box-shadow:
+        var(--aero-bevel),
+        0 0 5px #00baff9c;
+      cursor: pointer;
+    }
+
+    &:active:enabled {
+      background: var(--aero-press);
+      box-shadow: inset 0 1px 4px #0c3d6566;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      box-shadow: none;
+      cursor: default;
+    }
+  }
+
+  .ant-switch {
+    background: linear-gradient(#788b97, #acbdc6);
+    box-shadow:
+      inset 0 1px 3px #092e4c80,
+      0 1px 0 var(--aero-rim);
+
+    &.ant-switch-checked {
+      background: linear-gradient(#2089bd, #51c4ec 47%, #0082c4 49%, #33bdef);
+    }
+
+    .ant-switch-handle::before {
+      background: linear-gradient(#fff, #e0eff5 55%, #b8cbd9);
+      box-shadow:
+        inset 0 0 0 1px #ffffffbf,
+        0 1px 3px #172e408c;
+    }
+  }
+
+  :is(.ant-input-outlined, .ant-input-affix-wrapper-outlined, .ant-input-number-outlined),
+  .ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector {
+    background-color: var(--aero-field);
+    border-color: var(--aero-line);
+    box-shadow:
+      inset 0 1px 3px #12395524,
+      0 1px var(--aero-rim);
+    border-radius: 4px;
+
+    &:focus-within,
+    &:hover {
+      border-color: #219ee2;
+      box-shadow:
+        inset 0 1px 3px #1b5f8240,
+        0 0 4px #59c9ff80;
+    }
+  }
+
+  .ant-modal-content,
+  .ant-drawer-content,
+  .ant-popover-inner,
+  .ant-select-dropdown,
+  .ant-dropdown .ant-dropdown-menu,
+  .ant-message-notice-content,
+  .ant-popconfirm-inner {
+    background: var(--aero-surface);
+    border: 1px solid var(--aero-line);
+    box-shadow: var(--aero-bevel), var(--aero-shadow);
+    border-radius: 7px;
+  }
+
+  .ant-modal-content {
+    background: linear-gradient(180deg, #81d0ff66, transparent 72px), var(--aero-surface);
+    box-shadow:
+      0 0 0 1px #194b6799,
+      0 0 0 5px #bcf0ff8c,
+      0 0 0 6px #2d506ba6,
+      inset 0 1px var(--aero-rim),
+      0 12px 34px #07284275;
+  }
+
+  .ant-modal-header,
+  .ant-modal-footer,
+  .ant-drawer-header {
+    background: transparent;
+  }
+
+  .ant-modal-title,
+  .ant-drawer-title {
+    color: var(--aero-ink);
+    text-shadow: 0 1px 0 var(--aero-rim);
+  }
+
+  .ant-modal-mask,
+  .ant-drawer-mask {
+    background-color: #0b263e55;
+  }
+
+  .ant-dropdown-menu-item-active,
+  .ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+    background: var(--aero-hover);
+    color: var(--aero-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

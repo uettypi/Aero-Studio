@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx="0.54" cy="0.93" r="0.87"><stop offset="0" stop-color="#efffff"/><stop offset="0.33" stop-color="#5eeaff"/><stop offset="0.6" stop-color="#17aafb"/><stop offset="0.89" stop-color="#0752be"/><stop offset="1" stop-color="#063582"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <radialGradient id="body" cx="0.41" cy="0.28" r="0.76"><stop offset="0" stop-color="#f3ffff"/><stop offset="0.32" stop-color="#67ffef"/><stop offset="0.54" stop-color="#00cbc7"/><stop offset="0.8" stop-color="#00a592"/><stop offset="1" stop-color="#077078"/></radialGradient>
+    <linearGradient id="metal" x2="1" y2="0"><stop offset="0" stop-color="#415671"/><stop offset="0.14" stop-color="#99aac0"/><stop offset="0.37" stop-color="#f9ffff"/><stop offset="0.78" stop-color="#718aab"/><stop offset="1" stop-color="#2e4051"/></linearGradient>
+  </defs>
+  <ellipse cx="32" cy="58" rx="29" ry="5.4" fill="url(#shadow)"/>
+  <path d="M5 46C9 62 17 63 29 45" stroke="#1c344f" stroke-width="8" fill="none"/>
+  <path d="M4 45C9 60 17 61 28 44" stroke="#6d92bb" stroke-width="3.2" fill="none"/>
+  <g transform="translate(0 2.4) scale(.96 .96) rotate(39 36 31)">
+    <rect x="29" y="33" width="14" height="18" rx="3" fill="url(#metal)" stroke="#1d3446" stroke-width="2.1"/>
+    <path d="M29 46H43" stroke="#172f48" stroke-width="2.4"/>
+    <rect x="24.5" y="0" width="7" height="19" rx="3" fill="url(#metal)" stroke="#36425d" stroke-width="2"/>
+    <rect x="40.5" y="0" width="7" height="19" rx="3" fill="url(#metal)" stroke="#36425d" stroke-width="2"/>
+    <path d="M19 18H53V26C53 48 19 48 19 26Z" fill="url(#blue)" stroke="#054e85" stroke-width="2.1"/>
+    <path d="M21 20H51V26C51 45 21 45 21 26Z" fill="none" stroke="url(#lip)" stroke-width="1.7"/>
+    <path d="M21 19H51V23Q39 31 22 29Z" fill="url(#shine)"/>
+    <rect x="16" y="14" width="40" height="8" rx="3" fill="url(#body)" stroke="#004c65" stroke-width="2.2"/>
+    <path d="M20 16H49" stroke="#c9ffff" stroke-width="2.2"/>
+  </g>
+</svg>

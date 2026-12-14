@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blue" cx="0.54" cy="0.93" r="0.87"><stop offset="0" stop-color="#efffff"/><stop offset="0.33" stop-color="#5eeaff"/><stop offset="0.6" stop-color="#17aafb"/><stop offset="0.89" stop-color="#0752be"/><stop offset="1" stop-color="#063582"/></radialGradient>
+    <radialGradient id="green" cx="0.56" cy="0.93" r="0.89"><stop offset="0" stop-color="#faffb7"/><stop offset="0.31" stop-color="#c6f962"/><stop offset="0.58" stop-color="#7ddb1e"/><stop offset="0.88" stop-color="#28914b"/><stop offset="1" stop-color="#196a29"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <linearGradient id="paper" x1=".35" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.75" stop-color="#d7f1ff"/><stop offset="1" stop-color="#94b4d9"/></linearGradient>
+    <linearGradient id="red" x2="0" y2="1"><stop offset="0" stop-color="#ff9d77"/><stop offset="0.68" stop-color="#fa3735"/><stop offset="1" stop-color="#dc0638"/></linearGradient>
+    <linearGradient id="spine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="0.28" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="0.6" stop-color="#06102b" stop-opacity="0.15"/><stop offset="1" stop-color="#001527" stop-opacity="0.46"/></linearGradient>
+  </defs>
+  <ellipse cx="32" cy="55" rx="31" ry="8" fill="url(#shadow)"/>
+  <g transform="translate(3 29)">
+    <path d="M4 13L23 1L58 7V22L39 32L5 26Q2 26 2 21V17Q2 14 4 13Z" fill="url(#blue)" stroke="#114576" stroke-width="2"/>
+    <path d="M38 18L57 9V20L38 30Z" fill="url(#paper)" stroke="#114576" stroke-width="1"/>
+    <path d="M5 14L22 3L55 8L37 17Z" fill="url(#shine)"/>
+    <path d="M6 14L35 19Q37 19 37 21V29" fill="none" stroke="url(#lip)" stroke-width="1.6"/>
+    <path d="M37 19V30L5 25Q3 25 3 22V17Q3 14 6 14Z" fill="url(#spine)"/>
+    <path d="M9 16V25M30 19V28" stroke="#fffaa3" stroke-width="2.8"/>
+    <path d="M42 24L55 17" stroke="#768b92" stroke-width="1" opacity=".7"/>
+  </g>
+  <g transform="translate(0 16)">
+    <path d="M4 13L23 1L58 7V22L39 32L5 26Q2 26 2 21V17Q2 14 4 13Z" fill="url(#red)" stroke="#80141c" stroke-width="2"/>
+    <path d="M38 18L57 9V20L38 30Z" fill="url(#paper)" stroke="#80141c" stroke-width="1"/>
+    <path d="M5 14L22 3L55 8L37 17Z" fill="url(#shine)"/>
+    <path d="M6 14L35 19Q37 19 37 21V29" fill="none" stroke="url(#lip)" stroke-width="1.6"/>
+    <path d="M37 19V30L5 25Q3 25 3 22V17Q3 14 6 14Z" fill="url(#spine)"/>
+    <path d="M9 16V25M30 19V28" stroke="#fffaa3" stroke-width="2.8"/>
+    <path d="M42 24L55 17" stroke="#768b92" stroke-width="1" opacity=".7"/>
+  </g>
+  <g transform="translate(4 2)">
+    <path d="M4 13L23 1L58 7V22L39 32L5 26Q2 26 2 21V17Q2 14 4 13Z" fill="url(#green)" stroke="#3d701b" stroke-width="2"/>
+    <path d="M38 18L57 9V20L38 30Z" fill="url(#paper)" stroke="#3d701b" stroke-width="1"/>
+    <path d="M5 14L22 3L55 8L37 17Z" fill="url(#shine)"/>
+    <path d="M6 14L35 19Q37 19 37 21V29" fill="none" stroke="url(#lip)" stroke-width="1.6"/>
+    <path d="M37 19V30L5 25Q3 25 3 22V17Q3 14 6 14Z" fill="url(#spine)"/>
+    <path d="M9 16V25M30 19V28" stroke="#fffaa3" stroke-width="2.8"/>
+    <path d="M42 24L55 17" stroke="#768b92" stroke-width="1" opacity=".7"/><path d="M16 10L24 5L43 8L34 13Z" fill="#fffdbd" stroke="#908742" stroke-width="1.2"/>
+  </g>
+</svg>

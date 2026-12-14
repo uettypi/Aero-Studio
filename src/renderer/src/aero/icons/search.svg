@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="shine" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.97"/><stop offset="0.52" stop-color="#ffffff" stop-opacity="0.53"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/></linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#002348" stop-opacity="0.48"/><stop offset="0.5" stop-color="#002348" stop-opacity="0.27"/><stop offset="1" stop-color="#002348" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lip" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#ffffff" stop-opacity="0.63"/><stop offset="0.76" stop-color="#ffffff" stop-opacity="0.23"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.66"/></linearGradient>
+    <linearGradient id="steel" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#f6fcff"/><stop offset="0.26" stop-color="#cfdee9"/><stop offset="0.55" stop-color="#90a9be"/><stop offset="1" stop-color="#465d6e"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="0"><stop offset="0" stop-color="#415671"/><stop offset="0.14" stop-color="#99aac0"/><stop offset="0.37" stop-color="#f9ffff"/><stop offset="0.78" stop-color="#718aab"/><stop offset="1" stop-color="#2e4051"/></linearGradient>
+    <linearGradient id="grip" x2="1" y2="0"><stop offset="0" stop-color="#0a2445"/><stop offset="0.34" stop-color="#448ae8"/><stop offset="0.8" stop-color="#17345a"/><stop offset="1" stop-color="#11243b"/></linearGradient>
+    <radialGradient id="glass" cx="0.52" cy="0.63" r="0.62"><stop offset="0" stop-color="#eeffff" stop-opacity="0.78"/><stop offset="0.48" stop-color="#93edff" stop-opacity="0.89"/><stop offset="0.8" stop-color="#2ac1fc"/><stop offset="1" stop-color="#0076ed"/></radialGradient>
+  </defs>
+  <ellipse cx="44" cy="58" rx="19" ry="4" fill="url(#shadow)"/>
+  <g transform="rotate(-45 25 24)">
+    <rect x="20" y="40" width="10" height="25" rx="3" fill="url(#metal)" stroke="#1f3545" stroke-width="2.2"/>
+    <rect x="18" y="50" width="14" height="21" rx="5" fill="url(#grip)" stroke="#162e53" stroke-width="2.3"/>
+    <path d="M21 54V66" fill="none" stroke="#d7f9ff" stroke-width="2.4"/>
+  </g>
+  <circle cx="25" cy="24" r="21.5" fill="url(#steel)" stroke="#344260" stroke-width="2.1"/>
+  <circle cx="25" cy="24" r="19.7" fill="none" stroke="url(#lip)" stroke-width="1.6"/>
+  <circle cx="25" cy="24" r="16.8" fill="url(#glass)" stroke="#186292" stroke-width="2.3"/>
+  <ellipse cx="23.4" cy="17.9" rx="13.3" ry="8" transform="rotate(-18 23 18)" fill="url(#shine)"/>
+  <path d="M14 20Q16 14 21 13" stroke="white" stroke-width="3.4" fill="none"/>
+  <path d="M23 36Q31 38 36 29" stroke="white" stroke-width="2.4" fill="none" opacity=".84"/>
+</svg>
